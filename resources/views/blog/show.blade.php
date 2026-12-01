@@ -104,9 +104,15 @@
 
             <div class="cta-box">
                 <p>{{ __('messages.blog.cta_text') }}</p>
-                <a href="{{ route('home') }}#contact" class="btn-primary">{{ __('messages.blog.cta_button') }}</a>
+                <a href="#contact" class="btn-primary">{{ __('messages.blog.cta_button') }}</a>
             </div>
         </article>
+
+        <section id="contact" style="margin-top:2rem;scroll-margin-top:90px;">
+            <h2 style="font-size:1.35rem;color:var(--primary-dark);margin-bottom:0.4rem;">{{ __('messages.contact.title') }}</h2>
+            <p style="color:var(--text-light);margin-bottom:1rem;">{{ __('messages.contact.subtitle') }}</p>
+            <x-contact-form :source="'/blog/' . $article->slug" />
+        </section>
 
         @if($related->count())
             <section class="related-section">
@@ -132,3 +138,5 @@
         @endif
     </main>
 @endsection
+
+@section('has_contact_form', '1')

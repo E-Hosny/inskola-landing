@@ -215,7 +215,7 @@
             <div class="nav-links">
                 <a href="{{ route('home') }}">{{ __('messages.nav.home') }}</a>
                 <a href="{{ route('blog.index') }}">{{ __('messages.nav.blog') }}</a>
-                <a href="{{ route('home') }}#contact"
+                <a href="{{ $__env->hasSection('has_contact_form') ? '#contact' : route('home') . '#contact' }}"
                    class="btn btn-primary"
                    style="padding:0.45rem 0.9rem;font-size:0.82rem;"
                    data-analytics-event="click_booking"

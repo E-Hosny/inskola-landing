@@ -692,69 +692,6 @@
             color: var(--brand-dark);
         }
 
-        .contact-form {
-            padding: 1.5rem;
-            border: 1px solid var(--line);
-            background: linear-gradient(180deg, #ffffff 0%, #f7fbfa 100%);
-            border-radius: var(--radius);
-        }
-
-        .form-note {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--brand-dark);
-            margin-bottom: 1rem;
-        }
-
-        .form-group { margin-bottom: 0.95rem; }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.35rem;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid #d7e4e0;
-            border-radius: 12px;
-            background: var(--white);
-            color: var(--ink);
-            font-size: 1rem;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--brand);
-            box-shadow: 0 0 0 3px rgba(24, 181, 150, 0.12);
-        }
-
-        .form-group textarea { min-height: 110px; resize: vertical; }
-
-        .submit-button { width: 100%; }
-
-        .error-message {
-            margin-top: 0.35rem;
-            color: #b42318;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .success-message {
-            margin-top: 1rem;
-            padding: 0.95rem 1rem;
-            border-radius: 12px;
-            background: #ecfdf3;
-            color: #067647;
-            font-weight: 700;
-            border: 1px solid #abefc6;
-        }
-
         footer {
             background: #0f1f1c;
             color: rgba(255, 255, 255, 0.82);
@@ -932,8 +869,6 @@
             .trust-list { gap: 0.35rem; }
 
             .trust-list li::after { display: none; }
-
-            .contact-form { padding: 1.15rem; }
 
             .whatsapp-float {
                 width: 54px;
@@ -1164,38 +1099,7 @@
                 </div>
 
                 <div class="contact-form-wrap">
-                    <form class="contact-form" action="{{ route('contact.store') }}" method="POST" novalidate>
-                        @csrf
-                        <p class="form-note">{{ __('messages.contact.or_form') }}</p>
-                        <div class="form-group">
-                            <label for="name">{{ __('messages.contact.name') }}</label>
-                            <input type="text" id="name" name="name" value="{{ old('name') }}" autocomplete="name">
-                            @error('name')
-                                <div class="error-message">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">{{ __('messages.contact.phone') }}</label>
-                            <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required autocomplete="tel" inputmode="tel">
-                            @error('phone')
-                                <div class="error-message">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="form-group">
-                            <label for="message">{{ __('messages.contact.message') }}</label>
-                            <textarea id="message" name="message" placeholder="{{ __('messages.contact.message_placeholder') }}">{{ old('message') }}</textarea>
-                            @error('message')
-                                <div class="error-message">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <button type="submit" class="btn btn-primary submit-button">
-                            {{ __('messages.contact.send') }}
-                        </button>
-                    </form>
-
-                    @if(session('success'))
-                        <div class="success-message">{{ session('success') }}</div>
-                    @endif
+                    <x-contact-form source="/" />
                 </div>
             </div>
         </div>
@@ -1284,86 +1188,6 @@
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
-
-        const contactForm = document.querySelector('.contact-form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-
-                const formData = new FormData(this);
-                const submitButton = this.querySelector('.submit-button');
-                const originalButtonText = submitButton.textContent;
-
-                submitButton.disabled = true;
-                submitButton.textContent = '{{ $locale === "ar" ? "جاري الإرسال..." : "Sending..." }}';
-
-                const existingMessage = document.querySelector('.success-message');
-                if (existingMessage) existingMessage.remove();
-
-                this.querySelectorAll('.error-message').forEach((el) => el.remove());
-
-                fetch(this.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'application/json'
-                    }
-                })
-                .then(async (response) => {
-                    const data = await response.json().catch(() => ({}));
-                    if (!response.ok) {
-                        if (response.status === 422 && data.errors) {
-                            Object.keys(data.errors).forEach((field) => {
-                                const input = this.querySelector('[name="' + field + '"]');
-                                if (!input) return;
-                                const error = document.createElement('div');
-                                error.className = 'error-message';
-                                error.textContent = data.errors[field][0];
-                                input.parentElement.appendChild(error);
-                            });
-                            throw new Error('validation');
-                        }
-                        throw new Error('network');
-                    }
-                    return data;
-                })
-                .then((data) => {
-                    if (window.InskolaAnalytics) {
-                        window.InskolaAnalytics.bookingSubmit('contact_form');
-                    }
-                    showSuccessMessage((data && data.message) ? data.message : @json(__('messages.contact.success')));
-                    this.reset();
-                })
-                .catch((error) => {
-                    if (error.message === 'validation') return;
-                    const fail = document.createElement('div');
-                    fail.className = 'error-message';
-                    fail.style.marginTop = '0.75rem';
-                    fail.textContent = '{{ $locale === "ar" ? "تعذر الإرسال. حاول مرة أخرى أو تواصل عبر واتساب." : "Could not send. Please try again or use WhatsApp." }}';
-                    this.appendChild(fail);
-                })
-                .finally(() => {
-                    submitButton.disabled = false;
-                    submitButton.textContent = originalButtonText;
-                });
-            });
-        }
-
-        function showSuccessMessage(message) {
-            const existingMessage = document.querySelector('.success-message');
-            if (existingMessage) existingMessage.remove();
-
-            const successDiv = document.createElement('div');
-            successDiv.className = 'success-message';
-            successDiv.textContent = message;
-
-            const wrap = document.querySelector('.contact-form-wrap');
-            if (wrap) {
-                wrap.appendChild(successDiv);
-                successDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
     </script>
 </body>
 </html>

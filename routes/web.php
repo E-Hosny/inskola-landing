@@ -13,7 +13,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/terms', [HomeController::class, 'terms'])->name('terms');
 Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('/refund-policy', [HomeController::class, 'refundPolicy'])->name('refund');
-Route::post('/contact', [HomeController::class, 'storeContact'])->name('contact.store');
+Route::get('/contact', [HomeController::class, 'contactRedirect'])->name('contact.redirect');
+Route::post('/contact', [HomeController::class, 'storeContact'])->middleware('throttle:contact')->name('contact.store');
 Route::get('/language/{locale}', [HomeController::class, 'switchLanguage'])->name('language.switch');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

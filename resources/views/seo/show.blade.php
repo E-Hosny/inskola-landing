@@ -83,7 +83,7 @@
         <h1>{{ $content['h1'] }}</h1>
         <p class="intro">{{ $content['intro'] }}</p>
         <div class="cta-row">
-            <a href="{{ route('home') }}#contact"
+            <a href="#contact"
                class="btn btn-primary"
                data-analytics-event="click_booking"
                data-analytics-location="seo_hero_{{ $slug }}">
@@ -138,7 +138,7 @@
     <div class="bottom-cta">
         <p>{{ $isRTL ? 'جاهز تبدأ؟ احجز حصة مباشرة خلال دقائق.' : 'Ready to start? Book a live lesson in minutes.' }}</p>
         <div class="cta-row" style="justify-content:center;">
-            <a href="{{ route('home') }}#contact"
+            <a href="#contact"
                class="btn btn-primary"
                data-analytics-event="click_booking"
                data-analytics-location="seo_bottom_{{ $slug }}">
@@ -154,4 +154,14 @@
             </a>
         </div>
     </div>
+
+    <section id="contact" class="contact-section" style="margin-top:2rem;scroll-margin-top:90px;">
+        <h2 style="font-size:1.35rem;color:var(--primary-dark);margin-bottom:0.4rem;">{{ __('messages.contact.title') }}</h2>
+        <p style="color:var(--text-light);margin-bottom:1rem;">{{ __('messages.contact.subtitle') }}</p>
+        <x-contact-form
+            :selected-subject="$page['subject'] ?? null"
+            :source="'/tutoring/' . $slug" />
+    </section>
 @endsection
+
+@section('has_contact_form', '1')

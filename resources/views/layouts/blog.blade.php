@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('seo')
+    @include('partials.analytics')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -428,7 +429,7 @@
             <div class="nav-links">
                 <a href="{{ route('home') }}">{{ __('messages.nav.home') }}</a>
                 <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'active' : '' }}">{{ __('messages.nav.blog') }}</a>
-                <a href="{{ route('home') }}#contact" class="btn-primary">{{ __('messages.nav.register') }}</a>
+                <a href="{{ $__env->hasSection('has_contact_form') ? '#contact' : route('home') . '#contact' }}" class="btn-primary">{{ __('messages.nav.register') }}</a>
                 <div class="language-switcher">
                     <a href="{{ route('language.switch', 'ar') }}" class="{{ $locale === 'ar' ? 'active' : '' }}">العربية</a>
                     <a href="{{ route('language.switch', 'en') }}" class="{{ $locale === 'en' ? 'active' : '' }}">English</a>

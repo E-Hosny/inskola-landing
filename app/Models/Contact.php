@@ -9,7 +9,10 @@ class Contact extends Model
     protected $fillable = [
         'name',
         'phone',
+        'grade',
+        'subject',
         'message',
+        'source_page',
         'is_marked',
         'admin_note',
     ];

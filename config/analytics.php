@@ -8,11 +8,12 @@ return [
     |--------------------------------------------------------------------------
     |
     | Set GA4_MEASUREMENT_ID in .env (example: G-XXXXXXXXXX).
-    | Leave empty to disable tracking scripts in all environments.
+    | The fallback below applies only when the variable is absent from the
+    | environment; an explicitly empty value disables tracking scripts.
     |
     */
 
-    'ga4_measurement_id' => env('GA4_MEASUREMENT_ID', ''),
+    'ga4_measurement_id' => env('GA4_MEASUREMENT_ID', 'G-E9DYQX8D3L'),
 
     /*
     |--------------------------------------------------------------------------

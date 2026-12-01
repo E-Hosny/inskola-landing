@@ -314,7 +314,7 @@
             }
 
             table {
-                min-width: 980px;
+                min-width: 1200px;
             }
         }
     </style>
@@ -371,7 +371,10 @@
                             <th>{{ $isRTL ? 'الحالة' : 'Status' }}</th>
                             <th>{{ $isRTL ? 'الاسم' : 'Name' }}</th>
                             <th>{{ $isRTL ? 'رقم الجوال' : 'Phone' }}</th>
+                            <th>{{ $isRTL ? 'الصف' : 'Grade' }}</th>
+                            <th>{{ $isRTL ? 'المادة' : 'Subject' }}</th>
                             <th>{{ $isRTL ? 'الرسالة' : 'Message' }}</th>
+                            <th>{{ $isRTL ? 'صفحة المصدر' : 'Source page' }}</th>
                             <th>{{ $isRTL ? 'التاريخ' : 'Date' }}</th>
                             <th>{{ $isRTL ? 'الملاحظة والإجراءات' : 'Note & Actions' }}</th>
                         </tr>
@@ -391,7 +394,10 @@
                                 <td dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }};">
                                     {{ $contact->phone ?: ($isRTL ? 'غير محدد' : 'Not specified') }}
                                 </td>
+                                <td>{{ $contact->grade ? (config('contact.grades.' . $contact->grade . '.' . $locale) ?? $contact->grade) : '—' }}</td>
+                                <td>{{ $contact->subject ? (config('contact.subjects.' . $contact->subject . '.' . $locale) ?? $contact->subject) : '—' }}</td>
                                 <td class="message-cell">{{ $contact->message ?: ($isRTL ? 'لا توجد رسالة' : 'No message') }}</td>
+                                <td class="message-cell" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }};">{{ $contact->source_page ?: '—' }}</td>
                                 <td>{{ $contact->created_at->format('Y-m-d H:i') }}</td>
                                 <td>
                                     <form class="note-form" method="POST" action="{{ route('admin.contacts.update', $contact) }}">
