@@ -75,35 +75,75 @@ class HomeController extends Controller
             return $this->contactSuccessResponse($request, $successMessage);
         }
 
-        // Normalise the phone (strip spaces, dashes, brackets) before validating.
-        if (is_string($request->input('phone'))) {
+        // Normalise the phone (Arabic-Indic / Persian digits -> ASCII, strip spaces,
+        // dashes, dots and brackets) before validating.
+        if (is_string($request->input('phone')) || is_int($request->input('phone'))) {
             $request->merge([
-                'phone' => preg_replace('/[\s\-().]/', '', $request->input('phone')),
+                'phone' => $this->normalizePhone((string) $request->input('phone')),
             ]);
         }
 
         $validated = $request->validate([
             'name' => 'nullable|string|max:255',
-            // Saudi mobile: 05xxxxxxxx, +9665xxxxxxxx, 009665xxxxxxxx or 9665xxxxxxxx
-            'phone' => ['required', 'string', 'regex:/^(?:\+?966|00966|0)5\d{8}$/'],
+            // Saudi mobile in any common form: 05xxxxxxxx, 5xxxxxxxx, 9665xxxxxxxx,
+            // +9665xxxxxxxx, 009665xxxxxxxx; or an explicit international number (+ / 00 prefix).
+            'phone' => ['required', 'string', 'regex:/^(?:(?:\+|00)?966|0)?5\d{8}$|^(?:\+|00)\d{9,15}$/'],
             'grade' => ['required', 'string', Rule::in(array_keys(config('contact.grades')))],
-            'subject' => ['required', 'string', Rule::in(array_keys(config('contact.subjects')))],
+            'subject' => ['nullable', 'string', Rule::in(array_keys(config('contact.subjects')))],
             'message' => 'nullable|string|max:1000',
-            'source_page' => 'nullable|string|max:255',
+            // Full landing URL of the visit (incl. utm_* / gclid), can be long.
+            'source_page' => 'nullable|string|max:2000',
+            // Path of the page the form was submitted from.
+            'form_page' => 'nullable|string|max:255',
         ], [
             'phone.required' => __('messages.contact.phone_required'),
             'phone.regex' => __('messages.contact.phone_invalid'),
             'grade.required' => __('messages.contact.grade_required'),
             'grade.in' => __('messages.contact.grade_required'),
-            'subject.required' => __('messages.contact.subject_required'),
             'subject.in' => __('messages.contact.subject_required'),
         ]);
 
-        Contact::create(Arr::only($validated, [
-            'name', 'phone', 'grade', 'subject', 'message', 'source_page',
-        ]));
+        $data = Arr::only($validated, ['name', 'phone', 'grade', 'subject', 'message', 'form_page']);
+        $data['source_page'] = $this->cleanSourcePage($validated['source_page'] ?? null, $request);
+
+        Contact::create($data);
 
         return $this->contactSuccessResponse($request, $successMessage);
+    }
+
+    /**
+     * Keep a landing URL only if it looks like one (absolute http(s) URL or a path),
+     * drop control characters, and fall back to the Referer header.
+     */
+    private function cleanSourcePage(?string $value, Request $request): ?string
+    {
+        $candidates = [$value, $request->headers->get('referer')];
+
+        foreach ($candidates as $candidate) {
+            if (!is_string($candidate)) {
+                continue;
+            }
+
+            $candidate = trim(preg_replace('/[\x00-\x1F\x7F]/u', '', $candidate) ?? '');
+
+            if ($candidate !== '' && preg_match('#^(https?://|/)#i', $candidate)) {
+                return \Illuminate\Support\Str::limit($candidate, 2000, '');
+            }
+        }
+
+        return null;
+    }
+
+    private function normalizePhone(string $phone): string
+    {
+        $phone = strtr($phone, [
+            '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+            '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+            '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+            '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+        ]);
+
+        return preg_replace('/[\s\-().\x{200E}\x{200F}\x{202A}-\x{202E}\x{066C}\x{066B}]/u', '', $phone) ?? $phone;
     }
 
     public function contactRedirect()

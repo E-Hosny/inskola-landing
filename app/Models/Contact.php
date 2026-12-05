@@ -13,6 +13,7 @@ class Contact extends Model
         'subject',
         'message',
         'source_page',
+        'form_page',
         'is_marked',
         'admin_note',
     ];

@@ -29,7 +29,8 @@ return [
         'scratch' => ['ar' => 'سكراتش / البرمجة', 'en' => 'Scratch / Programming'],
     ],
 
-    // Throttle for POST /contact (requests per minute, per IP).
-    'rate_limit_per_minute' => 5,
+    // Throttle for POST /contact (requests per minute, per IP). Mobile carriers in KSA
+    // share IPs between many phones (CGNAT), so keep this above a handful.
+    'rate_limit_per_minute' => 10,
 
 ];

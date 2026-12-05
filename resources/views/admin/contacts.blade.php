@@ -374,7 +374,7 @@
                             <th>{{ $isRTL ? 'الصف' : 'Grade' }}</th>
                             <th>{{ $isRTL ? 'المادة' : 'Subject' }}</th>
                             <th>{{ $isRTL ? 'الرسالة' : 'Message' }}</th>
-                            <th>{{ $isRTL ? 'صفحة المصدر' : 'Source page' }}</th>
+                            <th>{{ $isRTL ? 'صفحة المصدر (رابط الدخول الأول)' : 'Source (first landing URL)' }}</th>
                             <th>{{ $isRTL ? 'التاريخ' : 'Date' }}</th>
                             <th>{{ $isRTL ? 'الملاحظة والإجراءات' : 'Note & Actions' }}</th>
                         </tr>
@@ -397,7 +397,12 @@
                                 <td>{{ $contact->grade ? (config('contact.grades.' . $contact->grade . '.' . $locale) ?? $contact->grade) : '—' }}</td>
                                 <td>{{ $contact->subject ? (config('contact.subjects.' . $contact->subject . '.' . $locale) ?? $contact->subject) : '—' }}</td>
                                 <td class="message-cell">{{ $contact->message ?: ($isRTL ? 'لا توجد رسالة' : 'No message') }}</td>
-                                <td class="message-cell" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }};">{{ $contact->source_page ?: '—' }}</td>
+                                <td class="message-cell" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }}; word-break: break-all; min-width: 220px;">
+                                    @if($contact->form_page)
+                                        <div><strong>{{ $isRTL ? 'النموذج في:' : 'Form on:' }}</strong> {{ $contact->form_page }}</div>
+                                    @endif
+                                    <div>{{ $contact->source_page ?: '—' }}</div>
+                                </td>
                                 <td>{{ $contact->created_at->format('Y-m-d H:i') }}</td>
                                 <td>
                                     <form class="note-form" method="POST" action="{{ route('admin.contacts.update', $contact) }}">

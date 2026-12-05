@@ -11,6 +11,9 @@
         $price = __('messages.pricing.amount');
         $currency = $locale === 'ar' ? 'SAR' : 'SAR';
         $whatsappText = $content['whatsapp_text'];
+        // Context for GA4 click_* / booking_submit events (read by partials.analytics).
+        $analyticsSubject = $page['subject'] ?? 'general';
+        $analyticsPageType = 'tutoring_' . ($page['type'] ?? 'page');
         $seoJsonLd = [
             [
                 '@context' => 'https://schema.org',
@@ -79,25 +82,51 @@
         <span>{{ $content['nav_label'] }}</span>
     </nav>
 
+    @php
+        $stages = $page['stages'] ?? [];
+        $stage = count($stages) === 1 ? $stages[0] : null;
+        $stageLabels = [
+            'elementary' => $isRTL ? 'المرحلة الابتدائية' : 'Elementary stage',
+            'intermediate' => $isRTL ? 'المرحلة المتوسطة' : 'Intermediate stage',
+        ];
+        $stageText = $stage ? ($stageLabels[$stage] ?? '') : __('messages.trust.stages');
+    @endphp
+
     <section class="hero-block">
         <h1>{{ $content['h1'] }}</h1>
         <p class="intro">{{ $content['intro'] }}</p>
+        <p class="price-row">
+            <strong>{{ __('messages.pricing.amount') }} {{ __('messages.pricing.currency') }}</strong>
+            <span>{{ __('messages.pricing.unit') }}</span>
+            <em>{{ $stageText }}</em>
+        </p>
         <div class="cta-row">
+            <a href="{{ $waUrl }}"
+               class="btn btn-whatsapp"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-analytics-event="click_whatsapp"
+               data-analytics-location="seo_hero_{{ $slug }}">
+                {{ $isRTL ? 'احجز عبر واتساب' : 'Book on WhatsApp' }}
+            </a>
             <a href="#contact"
                class="btn btn-primary"
                data-analytics-event="click_booking"
                data-analytics-location="seo_hero_{{ $slug }}">
                 {{ $content['cta'] }}
             </a>
-            <a href="{{ $waUrl }}"
-               class="btn btn-secondary"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-analytics-event="click_whatsapp"
-               data-analytics-location="seo_hero_{{ $slug }}">
-                {{ __('messages.contact.whatsapp') }}
-            </a>
         </div>
+    </section>
+
+    <section id="contact" class="contact-section" style="margin-bottom:2rem;scroll-margin-top:90px;">
+        <h2 style="font-size:1.3rem;color:var(--primary-dark);margin-bottom:0.3rem;">{{ $content['cta'] }}</h2>
+        <p style="color:var(--text-light);margin-bottom:0.9rem;">{{ __('messages.contact.subtitle') }}</p>
+        <x-contact-form
+            variant="compact"
+            :selected-subject="$page['subject'] ?? null"
+            :stage="$stage"
+            :source="'/tutoring/' . $slug"
+            :location="'seo_form_' . $slug" />
     </section>
 
     @foreach($content['body'] as $block)
@@ -150,18 +179,11 @@
                rel="noopener noreferrer"
                data-analytics-event="click_whatsapp"
                data-analytics-location="seo_bottom_{{ $slug }}">
-                WhatsApp
+                {{ $isRTL ? 'واتساب' : 'WhatsApp' }}
             </a>
         </div>
     </div>
 
-    <section id="contact" class="contact-section" style="margin-top:2rem;scroll-margin-top:90px;">
-        <h2 style="font-size:1.35rem;color:var(--primary-dark);margin-bottom:0.4rem;">{{ __('messages.contact.title') }}</h2>
-        <p style="color:var(--text-light);margin-bottom:1rem;">{{ __('messages.contact.subtitle') }}</p>
-        <x-contact-form
-            :selected-subject="$page['subject'] ?? null"
-            :source="'/tutoring/' . $slug" />
-    </section>
 @endsection
 
 @section('has_contact_form', '1')

@@ -81,6 +81,12 @@
         .btn-primary { background: var(--gradient-primary); color: #fff; box-shadow: 0 8px 20px rgba(24, 181, 150, 0.25); }
         .btn-primary:hover { transform: translateY(-2px); }
         .btn-secondary { background: #fff; color: var(--primary-dark); border: 1.5px solid rgba(24, 181, 150, 0.35); }
+        .btn-whatsapp { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: #fff; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28); }
+        .btn { min-height: 48px; }
+        .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; margin: 0 0 1.2rem; color: var(--text-dark); }
+        .price-row strong { font-size: 1.35rem; color: #fff; background: var(--gradient-primary); padding: 0.05rem 0.8rem; border-radius: 999px; line-height: 1.6; }
+        .price-row em { font-style: normal; font-weight: 700; color: var(--primary-dark); }
+        .page { overflow-wrap: anywhere; }
         .page {
             max-width: 860px;
             margin: 0 auto;
@@ -203,6 +209,10 @@
             .page { padding: 1.3rem 1rem 3.5rem; }
             .hero-block { padding: 1.4rem 1.1rem; }
             .cta-row .btn { width: 100%; }
+            /* The sticky bottom bar already carries the booking button on phones. */
+            .nav-links .btn { display: none; }
+            .nav-container { flex-wrap: nowrap; }
+            .nav-links { flex-wrap: nowrap; gap: 0.2rem; }
         }
     </style>
 </head>
@@ -210,7 +220,10 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('200-600 out icon gr -- EH.png') }}" alt="{{ $isRTL ? 'شعار إنسكولا' : 'Inskola logo' }}" width="200" height="40">
+                <picture>
+                    <source type="image/webp" srcset="{{ asset('img/logo-green.webp') }}">
+                    <img src="{{ asset('img/logo-green.png') }}" alt="{{ $isRTL ? 'شعار إنسكولا' : 'Inskola logo' }}" width="122" height="40" decoding="async">
+                </picture>
             </a>
             <div class="nav-links">
                 <a href="{{ route('home') }}">{{ __('messages.nav.home') }}</a>
@@ -244,6 +257,8 @@
             : 'Hello, I want to ask about booking a private lesson with Inskola');
         $waUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($waText);
     @endphp
+    <x-sticky-cta :wa-url="$waUrl" :book-href="$__env->hasSection('has_contact_form') ? '#contact' : route('home') . '#booking'" location="seo" />
+
     <a href="{{ $waUrl }}"
        class="whatsapp-float"
        target="_blank"

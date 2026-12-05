@@ -2,10 +2,12 @@
     $locale = app()->getLocale();
     $isRTL = $locale === 'ar';
     $whatsappNumber = config('seo.whatsapp');
+    $analyticsSubject = 'general';
+    $analyticsPageType = 'home';
     $whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode(
         $isRTL
-            ? 'السلام عليكم، أرغب بحجز حصة خصوصية أونلاين عبر إنسكولا'
-            : 'Hello, I want to book an online private lesson with Inskola'
+            ? 'السلام عليكم، أرغب بحجز حصة خصوصية أونلاين لابني عبر إنسكولا'
+            : 'Hello, I want to book an online private lesson for my child with Inskola'
     );
     $subjectLinks = [
         'math' => 'math',
@@ -892,13 +894,46 @@
                 transition: none !important;
             }
         }
+
+        /* ---- Conversion layout (cold mobile visitors) ---- */
+        .hero-price {
+            display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.7rem;
+            margin: 0 0 1.2rem; font-size: 1rem; color: rgba(255, 255, 255, 0.92);
+            animation: fadeUp 0.8s ease 0.27s both;
+        }
+        .hero-price strong {
+            font-size: 1.5rem; font-weight: 800; color: #fff; background: rgba(24, 181, 150, 0.9);
+            padding: 0.1rem 0.8rem; border-radius: 999px; line-height: 1.5;
+        }
+        .hero-price em { font-style: normal; font-weight: 700; opacity: 0.9; }
+
+        .quick-booking { padding: 2.5rem 0 2rem; background: linear-gradient(180deg, var(--brand-soft) 0%, var(--white) 100%); scroll-margin-top: calc(var(--nav-h) + 8px); }
+        .quick-card { max-width: 560px; margin-inline: auto; }
+        .quick-card h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; line-height: 1.35; margin-bottom: 0.35rem; color: var(--ink); }
+        .quick-card > p { color: var(--muted); margin-bottom: 1rem; }
+        .quick-card .ik-cf { box-shadow: var(--shadow); }
+        #contact { scroll-margin-top: calc(var(--nav-h) + 8px); }
+
+        @media (max-width: 640px) {
+            .hero { min-height: auto; }
+            .hero-content { padding: calc(var(--nav-h) + 1.6rem) 0 1.9rem; }
+            .brand-mark { font-size: 1.5rem; margin-bottom: 0.5rem; }
+            .hero h1 { font-size: 1.65rem; max-width: none; margin-bottom: 0.7rem; }
+            .hero-lead { font-size: 1rem; margin-bottom: 0.9rem; }
+            .hero-price strong { font-size: 1.3rem; }
+            .hero-media img { animation: none; transform: none; }
+            .quick-booking { padding: 1.5rem 0 1.25rem; }
+        }
     </style>
 </head>
 <body>
     <nav class="navbar" aria-label="{{ $isRTL ? 'القائمة الرئيسية' : 'Main navigation' }}">
         <div class="nav-inner">
             <a href="#home" class="logo">
-                <img src="{{ asset('200-600 out icon gr -- EH.png') }}" alt="{{ __('messages.brand.name') }}">
+                <picture>
+                    <source type="image/webp" srcset="{{ asset('img/logo-green.webp') }}">
+                    <img src="{{ asset('img/logo-green.png') }}" alt="{{ __('messages.brand.name') }}" width="320" height="105" decoding="async">
+                </picture>
             </a>
 
             <ul class="nav-menu" id="navMenu">
@@ -914,7 +949,7 @@
                         <a href="{{ route('language.switch', 'ar') }}" class="{{ $locale === 'ar' ? 'active' : '' }}">العربية</a>
                         <a href="{{ route('language.switch', 'en') }}" class="{{ $locale === 'en' ? 'active' : '' }}">English</a>
                     </div>
-                    <a href="#contact" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="nav_mobile">
+                    <a href="#booking" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="nav_mobile">
                         {{ __('messages.nav.register') }}
                     </a>
                 </li>
@@ -925,7 +960,7 @@
                     <a href="{{ route('language.switch', 'ar') }}" class="{{ $locale === 'ar' ? 'active' : '' }}">العربية</a>
                     <a href="{{ route('language.switch', 'en') }}" class="{{ $locale === 'en' ? 'active' : '' }}">English</a>
                 </div>
-                <a href="#contact" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="nav">
+                <a href="#booking" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="nav">
                     {{ __('messages.nav.register') }}
                 </a>
             </div>
@@ -941,23 +976,47 @@
 
     <header class="hero" id="home">
         <div class="hero-media">
-            <img src="{{ asset('studentimg.jpeg') }}" alt="{{ __('messages.hero.image_alt') }}">
+            <picture>
+                <source type="image/webp"
+                        srcset="{{ asset('img/hero-640.webp') }} 640w, {{ asset('img/hero-1200.webp') }} 1200w"
+                        sizes="100vw">
+                <img src="{{ asset('img/hero-1200.jpg') }}"
+                     srcset="{{ asset('img/hero-640.jpg') }} 640w, {{ asset('img/hero-1200.jpg') }} 1200w"
+                     sizes="100vw"
+                     alt="{{ __('messages.hero.image_alt') }}"
+                     width="1200" height="864" fetchpriority="high" decoding="async">
+            </picture>
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
             <span class="brand-mark">{{ __('messages.brand.name') }}</span>
             <h1>{{ __('messages.hero.title') }}</h1>
             <p class="hero-lead">{{ __('messages.hero.description') }}</p>
+            <p class="hero-price">
+                <strong>{{ __('messages.pricing.amount') }} {{ __('messages.pricing.currency') }}</strong>
+                <span>{{ __('messages.pricing.unit') }}</span>
+                <em>{{ __('messages.trust.stages') }}</em>
+            </p>
             <div class="hero-actions">
-                <a href="#contact" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="hero">
-                    {{ __('messages.hero.cta') }}
-                </a>
-                <a href="{{ $whatsappUrl }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-analytics-event="click_whatsapp" data-analytics-location="hero">
+                <a href="{{ $whatsappUrl }}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-analytics-event="click_whatsapp" data-analytics-location="hero">
                     {{ __('messages.hero.cta_whatsapp') }}
+                </a>
+                <a href="#booking" class="btn btn-secondary" data-analytics-event="click_booking" data-analytics-location="hero">
+                    {{ __('messages.hero.cta') }}
                 </a>
             </div>
         </div>
     </header>
+
+    <section class="quick-booking" id="booking">
+        <div class="container">
+            <div class="quick-card">
+                <h2>{{ __('messages.contact.title') }}</h2>
+                <p>{{ __('messages.contact.subtitle') }}</p>
+                <x-contact-form variant="compact" form-id="quick-form" source="/" location="home_quick" />
+            </div>
+        </div>
+    </section>
 
     <div class="trust">
         <div class="container">
@@ -1058,7 +1117,7 @@
                     <li>{{ __('messages.pricing.include_2') }}</li>
                     <li>{{ __('messages.pricing.include_3') }}</li>
                 </ul>
-                <a href="#contact" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="pricing">
+                <a href="#booking" class="btn btn-primary" data-analytics-event="click_booking" data-analytics-location="pricing">
                     {{ __('messages.pricing.cta') }}
                 </a>
             </div>
@@ -1099,7 +1158,7 @@
                 </div>
 
                 <div class="contact-form-wrap">
-                    <x-contact-form source="/" />
+                    <x-contact-form source="/" form-id="contact-form" location="home_contact" />
                 </div>
             </div>
         </div>
@@ -1110,7 +1169,10 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#home">
-                        <img src="{{ asset('600-200_pp_wh_page-0001-removebg-preview (2).png') }}" alt="{{ __('messages.brand.name') }}">
+                        <picture>
+                            <source type="image/webp" srcset="{{ asset('img/logo-white.webp') }}">
+                            <img src="{{ asset('img/logo-white.png') }}" alt="{{ __('messages.brand.name') }}" width="194" height="139" loading="lazy" decoding="async">
+                        </picture>
                     </a>
                     <p>{{ __('messages.footer.description') }}</p>
                 </div>
@@ -1138,6 +1200,8 @@
             </div>
         </div>
     </footer>
+
+    <x-sticky-cta :wa-url="$whatsappUrl" book-href="#booking" location="home" />
 
     <a href="{{ $whatsappUrl }}" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="{{ __('messages.whatsapp_float.label') }}" data-analytics-event="click_whatsapp" data-analytics-location="float">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
