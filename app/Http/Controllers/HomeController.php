@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Contact;
+use App\Services\NewContactNotifier;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -106,7 +107,11 @@ class HomeController extends Controller
         $data = Arr::only($validated, ['name', 'phone', 'grade', 'subject', 'message', 'form_page']);
         $data['source_page'] = $this->cleanSourcePage($validated['source_page'] ?? null, $request);
 
-        Contact::create($data);
+        $contact = Contact::create($data);
+
+        // The lead is already saved. A mail failure must not undo that
+        // or change the success response the parent just saw.
+        app(NewContactNotifier::class)->notify($contact);
 
         return $this->contactSuccessResponse($request, $successMessage);
     }

@@ -33,4 +33,7 @@ return [
     // share IPs between many phones (CGNAT), so keep this above a handful.
     'rate_limit_per_minute' => 10,
 
+    // New-lead alert. A mail failure must never lose the saved contact.
+    'notify_email' => env('CONTACT_NOTIFY_EMAIL', 'inskola.academy@gmail.com'),
+
 ];
