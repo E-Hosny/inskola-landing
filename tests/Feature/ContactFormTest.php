@@ -244,7 +244,7 @@ class ContactFormTest extends TestCase
 
         $math = $this->get('/tutoring/math')->assertOk()->assertSee('data-ik-bar', false);
         $math->assertSee(rawurlencode('حصة رياضيات'), false);
-        $math->assertSee('40 ريال', false);
+        $math->assertSee(config('inskola.session_price').' ريال', false);
 
         foreach (array_keys(config('seo_pages')) as $slug) {
             $this->get(route('seo.show', $slug))

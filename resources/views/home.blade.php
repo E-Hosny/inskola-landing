@@ -4,10 +4,11 @@
     $whatsappNumber = config('seo.whatsapp');
     $analyticsSubject = 'general';
     $analyticsPageType = 'home';
+    $sessionPrice = (int) config('inskola.session_price');
     $whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode(
         $isRTL
-            ? 'السلام عليكم، أرغب بحجز حصة خصوصية أونلاين لابني عبر إنسكولا'
-            : 'Hello, I want to book an online private lesson for my child with Inskola'
+            ? 'السلام عليكم، أرغب بحجز حصة خصوصية أونلاين لابني عبر إنسكولا (الحصة '.$sessionPrice.' ريال)'
+            : 'Hello, I want to book an online private lesson for my child with Inskola ('.$sessionPrice.' SAR per lesson)'
     );
     $subjectLinks = [
         'math' => 'math',

@@ -43,7 +43,7 @@ return [
             ],
             [
                 'question' => 'How much does a lesson cost?',
-                'answer' => 'Each lesson costs 40 SAR and includes live teaching, practice, and follow-up.',
+                'answer' => 'Each lesson costs '.config('inskola.session_price').' SAR and includes live teaching, practice, and follow-up.',
             ],
         ],
     ],
@@ -61,7 +61,7 @@ return [
     'trust' => [
         'curriculum' => 'Ministry curriculum aligned',
         'stages' => 'Elementary & intermediate',
-        'price' => '40 SAR per lesson',
+        'price' => config('inskola.session_price').' SAR per lesson',
         'live' => 'Live online lessons',
     ],
     'features' => [
@@ -108,7 +108,7 @@ return [
     'pricing' => [
         'title' => 'Clear pricing, no surprises',
         'subtitle' => 'Pay for one live lesson — no complicated subscriptions',
-        'amount' => '40',
+        'amount' => (string) config('inskola.session_price'),
         'currency' => 'SAR',
         'unit' => 'per lesson',
         'note' => 'A live online lesson with a specialized teacher',
@@ -153,11 +153,13 @@ return [
         'success' => 'Thank you! We received your message and will reply soon.',
         'whatsapp' => 'Chat on WhatsApp',
         'or_form' => 'Or fill the form',
+        'price_hint' => config('inskola.session_price').' SAR per lesson',
+        'wa_price_suffix' => ' ('.config('inskola.session_price').' SAR per lesson)',
         'optional' => 'optional',
         'add_note' => 'Add a note (optional)',
         'or_whatsapp' => 'Or chat directly on',
         'thanks_title' => 'We received your request, thank you',
-        'thanks_body' => 'We will contact you on the mobile number you entered to arrange the lesson. You can also message us on WhatsApp now.',
+        'thanks_body' => 'We will contact you on the mobile number you entered to arrange the lesson ('.config('inskola.session_price').' SAR per session). You can also message us on WhatsApp now.',
         'thanks_whatsapp' => 'Chat with us on WhatsApp',
     ],
     'whatsapp_float' => [

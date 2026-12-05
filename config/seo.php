@@ -13,8 +13,8 @@ return [
     ],
 
     'default_description' => [
-        'ar' => 'إنسكولا حصص خصوصية أونلاين للمرحلة الابتدائية والمتوسطة في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ 40 ريال مع تمارين ومتابعة. احجز الآن.',
-        'en' => 'Inskola offers online private lessons for elementary and intermediate students in Saudi Arabia. Qualified teachers aligned with the Ministry curriculum. Live lesson for 40 SAR. Book today.',
+        'ar' => 'إنسكولا حصص خصوصية أونلاين للمرحلة الابتدائية والمتوسطة في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ {price} ريال مع تمارين ومتابعة. احجز الآن.',
+        'en' => 'Inskola offers online private lessons for elementary and intermediate students in Saudi Arabia. Qualified teachers aligned with the Ministry curriculum. Live lesson for {price} SAR. Book today.',
     ],
 
     'default_keywords' => [

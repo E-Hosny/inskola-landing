@@ -44,13 +44,15 @@
     $cfSubjectLabel = $cfSubjectValue && isset($cfSubjects[$cfSubjectValue])
         ? ($cfSubjects[$cfSubjectValue][$cfLocale] ?? $cfSubjects[$cfSubjectValue]['ar'])
         : null;
-    $cfWaText = $cfSubjectLabel
+    $cfPriceSuffix = __('messages.contact.wa_price_suffix');
+    $cfWaText = ($cfSubjectLabel
         ? ($cfIsRtl
             ? 'السلام عليكم، أرغب بحجز حصة ' . $cfSubjectLabel . ' أونلاين عبر إنسكولا'
             : 'Hello, I want to book an online ' . $cfSubjectLabel . ' lesson with Inskola')
         : ($cfIsRtl
             ? 'السلام عليكم، أرغب بحجز حصة خصوصية أونلاين عبر إنسكولا'
-            : 'Hello, I want to book an online private lesson with Inskola');
+            : 'Hello, I want to book an online private lesson with Inskola')
+    ) . $cfPriceSuffix;
     $cfWaUrl = 'https://wa.me/' . config('seo.whatsapp') . '?text=' . rawurlencode($cfWaText);
     $cfServerSuccess = session('success');
 @endphp
@@ -125,6 +127,8 @@
         @csrf
         <input type="hidden" name="source_page" value="{{ $cfLanding }}">
         <input type="hidden" name="form_page" value="{{ $cfFormPage }}">
+
+        <p class="ik-cf-note">{{ __('messages.contact.price_hint') }}</p>
 
         @if(!$cfCompact)
             <div class="ik-cf-group">
