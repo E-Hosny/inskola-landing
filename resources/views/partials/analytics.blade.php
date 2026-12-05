@@ -81,7 +81,7 @@ window.InskolaAnalytics = (function () {
         gtag('event', eventName, payload);
     }
 
-    // ---- First landing URL (full URL incl. UTM / gclid), kept for the whole visit ----
+    // ---- Landing URL (full URL incl. UTM / gclid): first landing of the visit, or the latest ad click ----
     function currentUrl() {
         return location.origin + location.pathname + location.search;
     }
@@ -113,7 +113,9 @@ window.InskolaAnalytics = (function () {
     (function rememberLanding() {
         var stored = readLanding();
         var now = currentUrl();
-        if (!stored || (hasAdParams(now) && !hasAdParams(stored))) {
+        // Keep the first landing of the visit; a landing that carries campaign params
+        // (a new ad click) always replaces it, plain internal navigation never does.
+        if (!stored || hasAdParams(now)) {
             writeLanding(now);
         }
     })();

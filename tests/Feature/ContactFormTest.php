@@ -279,7 +279,8 @@ class ContactFormTest extends TestCase
             ->assertSee('"page":"\/tutoring\/math"', false)
             ->assertSee('click_whatsapp', false)
             ->assertSee('booking_submit', false)
-            ->assertSee('landingUrl', false);
+            ->assertSee('landingUrl', false)
+            ->assertSee('if (!stored || hasAdParams(now))', false);
 
         $this->get('/')
             ->assertOk()
