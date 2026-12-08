@@ -55,6 +55,8 @@
     ) . $cfPriceSuffix;
     $cfWaUrl = 'https://wa.me/' . config('seo.whatsapp') . '?text=' . rawurlencode($cfWaText);
     $cfServerSuccess = session('success');
+    // Set by the server only when the lead was actually stored (not for honeypot hits).
+    $cfSavedLeadId = session('saved_lead_id');
 @endphp
 
 @once
@@ -219,7 +221,7 @@
     @if($cfServerSuccess)
         <script>
             window.__ikServerSuccess = window.__ikServerSuccess || [];
-            window.__ikServerSuccess.push({ location: @json($cfLocation) });
+            window.__ikServerSuccess.push({ location: @json($cfLocation), leadId: @json($cfSavedLeadId) });
         </script>
     @endif
 </div>
@@ -266,6 +268,12 @@
             thanks.hidden = false;
             try { thanks.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { thanks.scrollIntoView(); }
         }
+    }
+
+    // A lead counts only when the server returned the id of the stored row.
+    function isSavedLead(id) {
+        if (typeof id === 'number') return id > 0;
+        return typeof id === 'string' && /^[1-9]\d*$/.test(id);
     }
 
     function reportSuccess(location, subject, grade) {
@@ -338,8 +346,11 @@
             })
             .then(function (result) {
                 if (result.ok && result.data.success === true) {
-                    // Confirmed by the server: only now count the lead.
-                    reportSuccess(location, form.elements.subject && form.elements.subject.value, form.elements.grade.value);
+                    // Count the lead only when the server confirmed a DB save (lead_id).
+                    // Honeypot hits get success:true for the visitor, but no lead_id.
+                    if (isSavedLead(result.data.lead_id)) {
+                        reportSuccess(location, form.elements.subject && form.elements.subject.value, form.elements.grade.value);
+                    }
                     showThanks(form);
                     form.reset();
                     return;
@@ -368,9 +379,10 @@
     function init() {
         document.querySelectorAll('form[data-ik-contact-form]').forEach(bind);
 
-        // Non-JS fallback path: the server redirected back with a success flash. Count it once.
+        // Non-JS fallback path: the server redirected back with a success flash.
+        // Count it once, and only if the flash carries the stored lead id.
         var pending = (window.__ikServerSuccess || [])[0];
-        if (pending && analytics()) analytics().bookingSubmit(pending.location);
+        if (pending && analytics() && isSavedLead(pending.leadId)) analytics().bookingSubmit(pending.location);
         window.__ikServerSuccess = [];
     }
 

@@ -73,7 +73,8 @@ class HomeController extends Controller
         // Honeypot: real users never see this field. Bots that fill it get a
         // normal-looking success response, but nothing is stored.
         if ($request->filled('website')) {
-            return $this->contactSuccessResponse($request, $successMessage);
+            // No lead id: the browser must not count this as a lead.
+            return $this->contactSuccessResponse($request, $successMessage, null);
         }
 
         // Normalise the phone (Arabic-Indic / Persian digits -> ASCII, strip spaces,
@@ -113,7 +114,7 @@ class HomeController extends Controller
         // or change the success response the parent just saw.
         app(NewContactNotifier::class)->notify($contact);
 
-        return $this->contactSuccessResponse($request, $successMessage);
+        return $this->contactSuccessResponse($request, $successMessage, $contact->id);
     }
 
     /**
@@ -156,17 +157,30 @@ class HomeController extends Controller
         return redirect('/#contact', 302);
     }
 
-    private function contactSuccessResponse(Request $request, string $successMessage)
+    /**
+     * $savedId is the id of the stored lead, or null when nothing was stored
+     * (honeypot). The front-end fires booking_submit / generate_lead only when
+     * a lead id is present, so a fake success never counts as a lead.
+     */
+    private function contactSuccessResponse(Request $request, string $successMessage, ?int $savedId)
     {
         // Check if request is AJAX
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => $successMessage
+                'saved' => $savedId !== null,
+                'lead_id' => $savedId,
+                'message' => $successMessage,
             ]);
         }
 
-        return redirect()->back()->with('success', $successMessage);
+        $redirect = redirect()->back()->with('success', $successMessage);
+
+        if ($savedId !== null) {
+            $redirect->with('saved_lead_id', $savedId);
+        }
+
+        return $redirect;
     }
 }
 

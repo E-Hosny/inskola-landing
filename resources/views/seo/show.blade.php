@@ -57,6 +57,21 @@
                 ],
             ],
         ];
+        // FAQPage schema for the visible FAQ (only pages that define content.faq, e.g. /tutoring/math).
+        if (!empty($content['faq']['items'])) {
+            $seoJsonLd[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => array_map(fn ($item) => [
+                    '@type' => 'Question',
+                    'name' => $item['question'],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $item['answer'],
+                    ],
+                ], array_values($content['faq']['items'])),
+            ];
+        }
     @endphp
     @include('partials.seo', [
         'locale' => $locale,
@@ -142,6 +157,35 @@
         @endforeach
     </ul>
 
+    @if(!empty($content['stage_breakdown']['items']))
+        <section class="content-section stage-breakdown">
+            <h2>{{ $content['stage_breakdown']['heading'] }}</h2>
+            <ul class="stage-list">
+                @foreach($content['stage_breakdown']['items'] as $item)
+                    <li>
+                        <strong>{{ $item['label'] }}</strong>
+                        {{ $item['text'] }}
+                        <a href="{{ route('seo.show', $item['link_slug']) }}">{{ $item['link_label'] }}</a>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
+    @if(!empty($content['faq']['items']))
+        <section class="content-section seo-faq" id="faq">
+            <h2>{{ $content['faq']['heading'] }}</h2>
+            <div class="seo-faq-list">
+                @foreach($content['faq']['items'] as $item)
+                    <details class="seo-faq-item">
+                        <summary>{{ $item['question'] }}</summary>
+                        <p>{{ $item['answer'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <div class="price-note">
         <p>
             @if($isRTL)
@@ -162,6 +206,13 @@
                 @endforeach
             </div>
         </section>
+    @endif
+
+    @if(!empty($content['read_also']['blog_slug']))
+        <p class="read-also">
+            <strong>{{ $isRTL ? 'اقرأ أيضًا:' : 'Read also:' }}</strong>
+            <a href="{{ route('blog.show', $content['read_also']['blog_slug']) }}">{{ $content['read_also']['label'] }}</a>
+        </p>
     @endif
 
     <div class="bottom-cta">

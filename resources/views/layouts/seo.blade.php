@@ -160,6 +160,19 @@
             margin: 1.5rem 0;
         }
         .price-note strong { font-size: 1.5rem; }
+        /* Optional per-page sections (stage breakdown, FAQ, "read also") */
+        .stage-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+        .stage-list li { padding: 0.9rem 1rem; border: 1px solid rgba(20, 48, 42, 0.1); border-radius: 14px; background: #fff; line-height: 1.9; }
+        .stage-list li a { font-weight: 700; color: var(--primary-dark); text-decoration: underline; margin-inline-start: 0.25rem; }
+        .seo-faq-list { display: grid; gap: 0.6rem; }
+        .seo-faq-item { border: 1px solid rgba(20, 48, 42, 0.1); border-radius: 14px; background: #fff; padding: 0 1rem; }
+        .seo-faq-item summary { cursor: pointer; list-style: none; padding: 0.9rem 0; font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+        .seo-faq-item summary::-webkit-details-marker { display: none; }
+        .seo-faq-item summary::after { content: '+'; color: var(--primary-dark); font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+        .seo-faq-item[open] summary::after { content: '–'; }
+        .seo-faq-item p { padding: 0 0 1rem; margin: 0; color: var(--text-dark); line-height: 1.9; }
+        .read-also { margin: 1.5rem 0; line-height: 1.9; }
+        .read-also a { color: var(--primary-dark); font-weight: 700; text-decoration: underline; }
         .related h2 { margin-bottom: 0.9rem; color: var(--primary-dark); }
         .related-grid {
             display: grid;
