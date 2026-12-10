@@ -200,3 +200,166 @@ window.InskolaAnalytics = (function () {
     };
 })();
 </script>
+
+<script>
+/* ik-snap-source:start */
+/*
+ * Snapchat ads source tag (SNAP1).
+ * A landing URL with utm_source=snapchat (any case) stores ik_src=snapchat in sessionStorage.
+ * While that is stored (same tab session, any page), every WhatsApp link's prefilled text
+ * ends with " (SNAP1)". Visitors without the source are left untouched.
+ */
+(function () {
+    var SRC_KEY = 'ik_src';
+    var TAG_SUFFIX = ' (SNAP1)';
+    var memorySrc = null;
+
+    function landingIsSnap() {
+        try {
+            var found = false;
+            new URLSearchParams(window.location.search || '').forEach(function (value, key) {
+                if (key.toLowerCase() === 'utm_source' && String(value).trim().toLowerCase() === 'snapchat') found = true;
+            });
+            return found;
+        } catch (e) {
+            return /[?&]utm_source=snapchat(?:[&#]|$)/i.test(window.location.search || '');
+        }
+    }
+
+    function readSrc() {
+        try {
+            var v = window.sessionStorage.getItem(SRC_KEY);
+            if (v) return v;
+        } catch (e) {}
+        return memorySrc;
+    }
+
+    if (landingIsSnap()) {
+        memorySrc = 'snapchat';
+        try { window.sessionStorage.setItem(SRC_KEY, 'snapchat'); } catch (e) {}
+    }
+
+    function isSnap() {
+        return String(readSrc() || '').toLowerCase() === 'snapchat';
+    }
+
+    // Same output as PHP rawurlencode(): encodeURIComponent plus ! ' ( ) *
+    function rawurlencode(str) {
+        return encodeURIComponent(str).replace(/[!'()*]/g, function (c) {
+            return '%' + c.charCodeAt(0).toString(16).toUpperCase();
+        });
+    }
+
+    function safeDecode(raw) {
+        try {
+            return decodeURIComponent(String(raw).replace(/\+/g, '%20'));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function isWhatsAppUrl(url) {
+        return /^https?:\/\/(?:www\.)?(?:wa\.me|(?:api\.)?whatsapp\.com)\//i.test(url || '');
+    }
+
+    function tagWhatsAppUrl(url) {
+        if (!isWhatsAppUrl(url)) return url;
+
+        var hash = '';
+        var hashIndex = url.indexOf('#');
+        if (hashIndex !== -1) {
+            hash = url.slice(hashIndex);
+            url = url.slice(0, hashIndex);
+        }
+
+        var qIndex = url.indexOf('?');
+        var base = qIndex === -1 ? url : url.slice(0, qIndex);
+        var query = qIndex === -1 ? '' : url.slice(qIndex + 1);
+        var parts = query === '' ? [] : query.split('&');
+        var found = false;
+
+        for (var i = 0; i < parts.length; i++) {
+            var eq = parts[i].indexOf('=');
+            var rawKey = eq === -1 ? parts[i] : parts[i].slice(0, eq);
+            if (safeDecode(rawKey) !== 'text') continue;
+            found = true;
+
+            var decoded = safeDecode(eq === -1 ? '' : parts[i].slice(eq + 1));
+            if (decoded === null) break; // malformed encoding: leave as is
+            if (/\(SNAP1\)\s*$/.test(decoded)) break; // never tag twice
+            var tagged = decoded === '' ? '(SNAP1)' : decoded + TAG_SUFFIX;
+            parts[i] = rawKey + '=' + rawurlencode(tagged);
+            break;
+        }
+
+        if (!found) {
+            parts.push('text=' + rawurlencode('(SNAP1)'));
+        }
+
+        return base + '?' + parts.join('&') + hash;
+    }
+
+    function tagElement(el) {
+        if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
+        var names = ['href', 'data-wa-url'];
+        for (var i = 0; i < names.length; i++) {
+            if (!el.hasAttribute(names[i])) continue;
+            var current = el.getAttribute(names[i]);
+            var next = tagWhatsAppUrl(current);
+            if (next !== current) el.setAttribute(names[i], next);
+        }
+    }
+
+    function scan(root) {
+        if (!root) return;
+        tagElement(root);
+        if (!root.querySelectorAll) return;
+        var nodes = root.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"], [data-wa-url]');
+        for (var i = 0; i < nodes.length; i++) tagElement(nodes[i]);
+    }
+
+    function apply() {
+        if (isSnap()) scan(document);
+    }
+
+    if (isSnap()) {
+        if (typeof MutationObserver === 'function' && document.documentElement) {
+            new MutationObserver(function (mutations) {
+                if (!isSnap()) return;
+                for (var i = 0; i < mutations.length; i++) {
+                    var m = mutations[i];
+                    if (m.type === 'attributes') {
+                        tagElement(m.target);
+                    } else {
+                        for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
+                    }
+                }
+            }).observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['href', 'data-wa-url']
+            });
+        }
+
+        // Last-resort safety net: tag the clicked link before the browser follows it.
+        document.addEventListener('click', function (event) {
+            if (!isSnap() || !event.target || !event.target.closest) return;
+            tagElement(event.target.closest('a[href], [data-wa-url]'));
+        }, true);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', apply);
+        } else {
+            apply();
+        }
+    }
+
+    window.InskolaSnapSource = {
+        isSnap: isSnap,
+        tagWhatsAppUrl: tagWhatsAppUrl,
+        apply: apply
+    };
+})();
+/* ik-snap-source:end */
+</script>

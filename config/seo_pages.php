@@ -479,6 +479,8 @@ return [
         'type' => 'combo',
         'subject' => 'math',
         'stages' => ['elementary'],
+        // Small line under the hero booking buttons: "الحصة الأولى تجريبية مجانية" (this page only).
+        'hero_trial_note' => true,
         'related' => ['math', 'math-intermediate', 'elementary', 'science-elementary'],
         'ar' => [
             'nav_label' => 'رياضيات ابتدائي',

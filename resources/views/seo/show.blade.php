@@ -131,6 +131,9 @@
                 {{ $content['cta'] }}
             </a>
         </div>
+        @if(!empty($page['hero_trial_note']))
+            <p class="hero-trial-note">{{ $isRTL ? 'الحصة الأولى تجريبية مجانية' : 'The first lesson is a free trial' }}</p>
+        @endif
     </section>
 
     <section id="contact" class="contact-section" style="margin-bottom:2rem;scroll-margin-top:90px;">

@@ -121,6 +121,7 @@
         }
         .hero-block .intro { font-size: 1.05rem; color: var(--text-dark); margin-bottom: 1.3rem; }
         .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .hero-trial-note { margin: 0.6rem 0 0; font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); }
         .content-section { margin-bottom: 1.8rem; }
         .content-section h2 {
             font-size: 1.25rem;
