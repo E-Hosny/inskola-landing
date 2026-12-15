@@ -2,14 +2,14 @@
 
 /**
  * Public SEO landing pages for subjects and stages actually offered.
- * Elementary + Intermediate only. No secondary pages.
+ * Elementary, intermediate and secondary. No separate secondary pages.
  */
 return [
 
     'math' => [
         'type' => 'subject',
         'subject' => 'math',
-        'stages' => ['elementary', 'intermediate'],
+        'stages' => ['elementary', 'intermediate', 'secondary'],
         'related' => ['math-elementary', 'math-intermediate', 'science', 'elementary', 'intermediate'],
         'ar' => [
             'nav_label' => 'الرياضيات',
@@ -17,7 +17,7 @@ return [
             'meta_description' => 'احجز مدرس رياضيات أونلاين للمرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ {price} ريال مع شرح وتمارين ومتابعة.',
             'keywords' => 'مدرس رياضيات أونلاين, شرح رياضيات المنهج السعودي, معلم رياضيات خصوصي, حصص رياضيات أونلاين السعودية',
             'h1' => 'مدرس رياضيات أونلاين وفق المنهج السعودي',
-            'intro' => 'تساعد إنسكولا طلاب الابتدائي والمتوسط على فهم الرياضيات عبر حصص مباشرة أونلاين مع معلمين ومعلمات ملمّين بمنهج وزارة التعليم.',
+            'intro' => 'تساعد إنسكولا طلاب الابتدائي والمتوسط والثانوي على فهم الرياضيات عبر حصص مباشرة أونلاين مع معلمين ومعلمات ملمّين بمنهج وزارة التعليم.',
             'body' => [
                 [
                     'heading' => 'لماذا يحتاج الطالب مدرس رياضيات خصوصي؟',
@@ -29,7 +29,7 @@ return [
                 ],
                 [
                     'heading' => 'المراحل المتوفرة',
-                    'text' => 'نغطي المرحلة الابتدائية والمرحلة المتوسطة فقط. حدّد صف ابنك عند التواصل لنرشّح المعلم المناسب.',
+                    'text' => 'نغطي المرحلة الابتدائية والمتوسطة والثانوية. حدّد صف ابنك عند التواصل لنرشّح المعلم المناسب.',
                 ],
             ],
             'bullets' => [
@@ -43,7 +43,7 @@ return [
 
             // Extra sections shown on /tutoring/math only (Arabic).
             'stage_breakdown' => [
-                'heading' => 'مدرس رياضيات للمرحلة الابتدائية والمتوسطة',
+                'heading' => 'مدرس رياضيات للمرحلة الابتدائية والمتوسطة والثانوية',
                 'items' => [
                     [
                         'label' => 'الابتدائي:',
@@ -57,6 +57,10 @@ return [
                         'link_slug' => 'math-intermediate',
                         'link_label' => 'رياضيات متوسط',
                     ],
+                    [
+                        'label' => 'الثانوي:',
+                        'text' => 'كل مواد الثانوي في المنهج السعودي.',
+                    ],
                 ],
             ],
             'faq' => [
@@ -64,7 +68,7 @@ return [
                 'items' => [
                     [
                         'question' => 'هل الشرح وفق منهج وزارة التعليم؟',
-                        'answer' => 'نعم. الحصص موجّهة لطلاب المرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم، حتى يرتبط الشرح بما يدرسه ابنك في المدرسة.',
+                        'answer' => 'نعم. الحصص موجّهة لطلاب المرحلة الابتدائية والمتوسطة والثانوية وفق منهج وزارة التعليم، حتى يرتبط الشرح بما يدرسه ابنك في المدرسة.',
                     ],
                     [
                         'question' => 'ابني ضعيف في الأساسيات، نبدأ من درس الفصل أم من التأسيس؟',
@@ -95,7 +99,7 @@ return [
             'meta_description' => 'Book an online math tutor for elementary and intermediate students aligned with the Saudi Ministry curriculum. Live lesson for {price} SAR with practice and follow-up.',
             'keywords' => 'online math tutor Saudi Arabia, Saudi curriculum math, private math teacher online',
             'h1' => 'Online Math Tutor Aligned with the Saudi Curriculum',
-            'intro' => 'Inskola helps elementary and intermediate students understand math through live online lessons with teachers familiar with the Ministry curriculum.',
+            'intro' => 'Inskola helps elementary, intermediate and secondary students understand math through live online lessons with teachers familiar with the Ministry curriculum.',
             'body' => [
                 [
                     'heading' => 'Why book a private math tutor?',
@@ -107,7 +111,7 @@ return [
                 ],
                 [
                     'heading' => 'Available stages',
-                    'text' => 'Elementary and intermediate only. Share your child’s grade when you contact us.',
+                    'text' => 'Elementary, intermediate and secondary. Share your child’s grade when you contact us.',
                 ],
             ],
             'bullets' => [
@@ -124,7 +128,7 @@ return [
     'science' => [
         'type' => 'subject',
         'subject' => 'science',
-        'stages' => ['elementary', 'intermediate'],
+        'stages' => ['elementary', 'intermediate', 'secondary'],
         'related' => ['science-elementary', 'math', 'elementary', 'intermediate'],
         'ar' => [
             'nav_label' => 'العلوم',
@@ -132,7 +136,7 @@ return [
             'meta_description' => 'مدرس علوم أونلاين لطلاب الابتدائي والمتوسط في السعودية. حصص مباشرة وفق منهج وزارة التعليم بسعر {price} ريال للحصة.',
             'keywords' => 'مدرس علوم أونلاين, شرح علوم المنهج السعودي, معلم علوم خصوصي, حصص علوم أونلاين',
             'h1' => 'مدرس علوم أونلاين وفق المنهج السعودي',
-            'intro' => 'نشرح مفاهيم العلوم بأسلوب مبسّط يناسب عمر الطالب، مع ربط الدرس بتمارين المنهج المدرسي في المرحلة الابتدائية والمتوسطة.',
+            'intro' => 'نشرح مفاهيم العلوم بأسلوب مبسّط يناسب عمر الطالب، مع ربط الدرس بتمارين المنهج المدرسي في المرحلة الابتدائية والمتوسطة والثانوية.',
             'body' => [
                 [
                     'heading' => 'شرح واضح بدل الحفظ فقط',
@@ -145,7 +149,7 @@ return [
             ],
             'bullets' => [
                 'حصص مباشرة أونلاين',
-                'للمرحلة الابتدائية والمتوسطة',
+                'للمرحلة الابتدائية والمتوسطة والثانوية',
                 'تمارين ومتابعة بعد الشرح',
                 '{price} ريال للحصة الواحدة',
             ],
@@ -158,7 +162,7 @@ return [
             'meta_description' => 'Online science tutoring for elementary and intermediate students in Saudi Arabia. Live lessons aligned with the Ministry curriculum for {price} SAR.',
             'keywords' => 'online science tutor Saudi, Saudi curriculum science, private science teacher',
             'h1' => 'Online Science Tutor Aligned with the Saudi Curriculum',
-            'intro' => 'We explain science concepts clearly for elementary and intermediate students, with practice tied to school lessons.',
+            'intro' => 'We explain science concepts clearly for elementary, intermediate and secondary students, with practice tied to school lessons.',
             'body' => [
                 [
                     'heading' => 'Understanding before memorizing',
@@ -171,7 +175,7 @@ return [
             ],
             'bullets' => [
                 'Live online lessons',
-                'Elementary and intermediate stages',
+                'Elementary, intermediate and secondary stages',
                 'Practice and follow-up',
                 '{price} SAR per lesson',
             ],
@@ -183,7 +187,7 @@ return [
     'english' => [
         'type' => 'subject',
         'subject' => 'english',
-        'stages' => ['elementary', 'intermediate'],
+        'stages' => ['elementary', 'intermediate', 'secondary'],
         'related' => ['arabic', 'math', 'elementary', 'intermediate'],
         'ar' => [
             'nav_label' => 'اللغة الإنجليزية',
@@ -242,7 +246,7 @@ return [
     'arabic' => [
         'type' => 'subject',
         'subject' => 'arabic',
-        'stages' => ['elementary', 'intermediate'],
+        'stages' => ['elementary', 'intermediate', 'secondary'],
         'related' => ['english', 'quran', 'elementary', 'intermediate'],
         'ar' => [
             'nav_label' => 'لغتي',
@@ -257,8 +261,8 @@ return [
                     'text' => 'الحصة تجمع بين فهم المقروء وتمارين الكتابة حتى يتحسن الطالب في الواجبات والاختبارات.',
                 ],
                 [
-                    'heading' => 'مناسب للابتدائي والمتوسط',
-                    'text' => 'نغطي احتياجات المرحلة الابتدائية والمتوسطة فقط، مع تبسيط الشرح حسب الصف.',
+                    'heading' => 'مناسب للابتدائي والمتوسط والثانوي',
+                    'text' => 'نغطي احتياجات المرحلة الابتدائية والمتوسطة والثانوية، مع تبسيط الشرح حسب الصف.',
                 ],
             ],
             'bullets' => [
@@ -283,8 +287,8 @@ return [
                     'text' => 'Each lesson combines comprehension and writing practice for stronger school results.',
                 ],
                 [
-                    'heading' => 'Elementary and intermediate',
-                    'text' => 'We currently serve elementary and intermediate stages only.',
+                    'heading' => 'Elementary, intermediate and secondary',
+                    'text' => 'We serve elementary, intermediate and secondary stages.',
                 ],
             ],
             'bullets' => [
@@ -301,7 +305,7 @@ return [
     'quran' => [
         'type' => 'subject',
         'subject' => 'quran',
-        'stages' => ['elementary', 'intermediate'],
+        'stages' => ['elementary', 'intermediate', 'secondary'],
         'related' => ['arabic', 'elementary', 'intermediate'],
         'ar' => [
             'nav_label' => 'القرآن الكريم',
@@ -309,7 +313,7 @@ return [
             'meta_description' => 'حصص قرآن كريم أونلاين لطلاب الابتدائي والمتوسط مع معلمين ومعلمات مؤهلين. حصة مباشرة بـ {price} ريال عبر إنسكولا.',
             'keywords' => 'معلم قرآن أونلاين, حصص قرآن للأطفال, تحفيظ قرآن أونلاين السعودية',
             'h1' => 'حصص قرآن كريم أونلاين للأطفال',
-            'intro' => 'نوفر حصصاً مباشرة آمنة لتلاوة وتحفيظ القرآن الكريم بأسلوب يناسب الطلاب في المرحلة الابتدائية والمتوسطة.',
+            'intro' => 'نوفر حصصاً مباشرة آمنة لتلاوة وتحفيظ القرآن الكريم بأسلوب يناسب الطلاب في المرحلة الابتدائية والمتوسطة والثانوية.',
             'body' => [
                 [
                     'heading' => 'بيئة مناسبة للأطفال',
@@ -335,7 +339,7 @@ return [
             'meta_description' => 'Online Quran lessons for elementary and intermediate students with qualified teachers. Live session for {price} SAR with Inskola.',
             'keywords' => 'online Quran tutor Saudi, Quran lessons for kids, private Quran teacher online',
             'h1' => 'Online Quran Lessons for Children',
-            'intro' => 'Safe live sessions for Quran recitation and memorization suited to elementary and intermediate students.',
+            'intro' => 'Safe live sessions for Quran recitation and memorization suited to elementary, intermediate and secondary students.',
             'body' => [
                 [
                     'heading' => 'Child-friendly sessions',

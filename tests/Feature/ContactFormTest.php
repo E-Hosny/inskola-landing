@@ -44,16 +44,23 @@ class ContactFormTest extends TestCase
         $this->assertDatabaseCount('contacts', 0);
     }
 
-    public function test_only_phone_and_grade_are_required_and_secondary_is_rejected(): void
+    public function test_only_phone_and_grade_are_required_and_unknown_grade_is_rejected(): void
     {
         $this->postJson(route('contact.store'), $this->validPayload(['grade' => '']))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['grade'])
             ->assertJsonMissingValidationErrors(['subject', 'name', 'message']);
 
-        $this->postJson(route('contact.store'), $this->validPayload(['grade' => 'secondary-1']))
+        $this->postJson(route('contact.store'), $this->validPayload(['grade' => 'secondary-4']))
             ->assertStatus(422)
             ->assertJsonValidationErrors('grade');
+
+        // Secondary grades are accepted since the platform also teaches الثانوي.
+        $this->postJson(route('contact.store'), $this->validPayload(['grade' => 'secondary-1']))
+            ->assertOk()
+            ->assertJson(['success' => true]);
+        $this->assertDatabaseHas('contacts', ['grade' => 'secondary-1']);
+        Contact::query()->delete();
 
         $this->postJson(route('contact.store'), $this->validPayload(['subject' => 'physics-secondary']))
             ->assertStatus(422)
@@ -192,7 +199,7 @@ class ContactFormTest extends TestCase
             ->assertSee('name="website"', false)
             ->assertSee('name="source_page" value="http://localhost"', false)
             ->assertSee('name="form_page" value="/"', false)
-            ->assertDontSee('secondary-', false);
+            ->assertSee('value="secondary-1"', false);
 
         $this->get('/tutoring/math')
             ->assertOk()

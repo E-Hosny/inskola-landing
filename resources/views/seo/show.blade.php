@@ -168,7 +168,9 @@
                     <li>
                         <strong>{{ $item['label'] }}</strong>
                         {{ $item['text'] }}
-                        <a href="{{ route('seo.show', $item['link_slug']) }}">{{ $item['link_label'] }}</a>
+                        @if(!empty($item['link_slug']))
+                            <a href="{{ route('seo.show', $item['link_slug']) }}">{{ $item['link_label'] }}</a>
+                        @endif
                     </li>
                 @endforeach
             </ul>

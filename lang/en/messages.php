@@ -31,7 +31,7 @@ return [
         'faq' => [
             [
                 'question' => 'What is Inskola?',
-                'answer' => 'Inskola is an online private tutoring platform for elementary and intermediate students aligned with the Saudi Ministry of Education curriculum.',
+                'answer' => 'Inskola is an online private tutoring platform for elementary, intermediate and secondary students aligned with the Saudi Ministry of Education curriculum.',
             ],
             [
                 'question' => 'Are lessons live with a teacher?',
@@ -53,14 +53,14 @@ return [
     ],
     'hero' => [
         'title' => 'Online private lessons for your child, aligned with the Saudi Ministry curriculum',
-        'description' => 'Qualified teachers for elementary and intermediate stages, with clear teaching and follow-up designed for Saudi parents.',
+        'description' => 'Qualified teachers for elementary, intermediate and secondary stages, with clear teaching and follow-up designed for Saudi parents.',
         'cta' => 'Book a lesson',
         'cta_whatsapp' => 'Chat on WhatsApp',
         'image_alt' => 'Saudi student learning through an Inskola online private lesson',
     ],
     'trust' => [
         'curriculum' => 'Ministry curriculum aligned',
-        'stages' => 'Elementary & intermediate',
+        'stages' => 'Elementary, intermediate & secondary',
         'price' => config('inskola.session_price').' SAR per lesson',
         'live' => 'Live online lessons',
     ],
@@ -73,7 +73,7 @@ return [
         ],
         'certified_teachers' => [
             'title' => 'Qualified teachers',
-            'description' => 'A team specialized in elementary and intermediate stages, with age-appropriate teaching.',
+            'description' => 'A team specialized in elementary, intermediate and secondary stages, with age-appropriate teaching.',
         ],
         'track_progress' => [
             'title' => 'Parent follow-up',
@@ -96,7 +96,7 @@ return [
     ],
     'subjects' => [
         'title' => 'School subjects',
-        'subtitle' => 'Ministry of Education subjects for elementary and intermediate stages',
+        'subtitle' => 'Ministry of Education subjects for elementary and intermediate stages, and all secondary-stage subjects of the Saudi curriculum',
         'math' => 'Mathematics',
         'arabic' => 'My Language (Arabic)',
         'english' => 'English',

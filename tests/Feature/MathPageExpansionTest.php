@@ -17,7 +17,7 @@ class MathPageExpansionTest extends TestCase
     {
         $html = $this->get('/tutoring/math')->assertOk()->getContent();
 
-        $this->assertStringContainsString('<h2>مدرس رياضيات للمرحلة الابتدائية والمتوسطة</h2>', $html);
+        $this->assertStringContainsString('<h2>مدرس رياضيات للمرحلة الابتدائية والمتوسطة والثانوية</h2>', $html);
         $this->assertStringContainsString('تأسيس في العمليات الحسابية والكسور وحل المسائل الكلامية، ومتابعة دروس كتاب الوزارة صف بصف.', $html);
         $this->assertStringContainsString('المعادلات والأعداد السالبة والنسب، ومراجعة قبل اختبارات المدرسة.', $html);
         $this->assertStringContainsString('<a href="' . route('seo.show', 'math-elementary') . '">رياضيات ابتدائي</a>', $html);
@@ -42,7 +42,7 @@ class MathPageExpansionTest extends TestCase
         $this->assertCount(5, $entities);
 
         $expected = [
-            'هل الشرح وفق منهج وزارة التعليم؟' => 'نعم. الحصص موجّهة لطلاب المرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم، حتى يرتبط الشرح بما يدرسه ابنك في المدرسة.',
+            'هل الشرح وفق منهج وزارة التعليم؟' => 'نعم. الحصص موجّهة لطلاب المرحلة الابتدائية والمتوسطة والثانوية وفق منهج وزارة التعليم، حتى يرتبط الشرح بما يدرسه ابنك في المدرسة.',
             'ابني ضعيف في الأساسيات، نبدأ من درس الفصل أم من التأسيس؟' => 'إذا كان الضعف في مفاهيم سابقة تعيق فهم الدرس الحالي، يحدد المعلم موضع الخلل أولًا ثم يؤسس عليه، مع ربطه بما يحتاجه الطالب في منهجه.',
             'هل تساعد الحصص في المراجعة قبل الاختبار أو في نافس؟' => 'يمكن تخصيص الحصة لمراجعة وحدة مدرسية. وإذا كان ابنك في صف يُطبَّق فيه نافس (الثالث أو السادس الابتدائي أو الثالث المتوسط)، يمكن العمل على مهارات الرياضيات الأساسية، دون برنامج منفصل للاختبار.',
             'كم سعر حصة الرياضيات؟' => 'سعر الحصة الواحدة 35 ريالًا سعوديًا، لحصة مباشرة أونلاين مع معلم أو معلمة، وتشمل الشرح والتمارين والمتابعة.',
@@ -98,10 +98,12 @@ class MathPageExpansionTest extends TestCase
         );
     }
 
-    public function test_new_sections_do_not_mention_secondary_stage(): void
+    public function test_stage_section_mentions_secondary_stage_with_general_subjects_wording(): void
     {
         $html = $this->get('/tutoring/math')->assertOk()->getContent();
-        $this->assertStringNotContainsString('ثانوي', $html);
+        $this->assertStringContainsString('<strong>الثانوي:</strong>', $html);
+        $this->assertStringContainsString('كل مواد الثانوي في المنهج السعودي.', $html);
+        $this->assertStringNotContainsString('/tutoring/secondary', $html);
     }
 
     public function test_other_tutoring_pages_do_not_get_the_new_sections(): void

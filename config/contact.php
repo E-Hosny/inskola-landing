@@ -2,7 +2,7 @@
 
 /**
  * Options for the shared contact / booking form.
- * Elementary (1-6) and intermediate (1-3) only. No secondary stage.
+ * Elementary (1-6), intermediate (1-3) and secondary (1-3).
  * Keys are the stable values stored in the contacts table.
  */
 return [
@@ -17,6 +17,9 @@ return [
         'intermediate-1' => ['ar' => 'الأول المتوسط', 'en' => 'Intermediate - Grade 1'],
         'intermediate-2' => ['ar' => 'الثاني المتوسط', 'en' => 'Intermediate - Grade 2'],
         'intermediate-3' => ['ar' => 'الثالث المتوسط', 'en' => 'Intermediate - Grade 3'],
+        'secondary-1' => ['ar' => 'الصف الأول الثانوي', 'en' => 'Secondary - Grade 1'],
+        'secondary-2' => ['ar' => 'الصف الثاني الثانوي', 'en' => 'Secondary - Grade 2'],
+        'secondary-3' => ['ar' => 'الصف الثالث الثانوي', 'en' => 'Secondary - Grade 3'],
     ],
 
     'subjects' => [

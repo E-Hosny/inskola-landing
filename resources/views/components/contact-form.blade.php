@@ -8,7 +8,7 @@
     Props:
       selectedSubject  stable subject key from config('contact.subjects') (optional)
       selectedGrade    stable grade key from config('contact.grades') (optional)
-      stage            'elementary' | 'intermediate' to limit the grade list (optional)
+      stage            'elementary' | 'intermediate' | 'secondary' to limit the grade list (optional)
       source           path of the page the form lives on, stored as form_page (defaults to the current path)
       formId           DOM id of the <form> (default: contact-form); input ids are prefixed with it
       variant          'full' (name, phone, grade, subject, note) or 'compact' (phone + grade only)
