@@ -428,7 +428,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('200-600 out icon gr -- EH.png') }}" alt="{{ $isRTL ? 'شعار إنسكولا' : 'Inskola Logo' }}">
+                <img src="{{ asset('inskola-logo-icon.png') }}" alt="{{ $isRTL ? 'شعار إنسكولا' : 'Inskola Logo' }}">
             </a>
             <div class="nav-links">
                 <a href="{{ route('home') }}">{{ __('messages.nav.home') }}</a>

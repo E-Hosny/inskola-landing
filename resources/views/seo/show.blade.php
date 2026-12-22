@@ -103,6 +103,7 @@
         $stageLabels = [
             'elementary' => $isRTL ? 'المرحلة الابتدائية' : 'Elementary stage',
             'intermediate' => $isRTL ? 'المرحلة المتوسطة' : 'Intermediate stage',
+            'secondary' => $isRTL ? 'المرحلة الثانوية' : 'Secondary stage',
         ];
         $stageText = $stage ? ($stageLabels[$stage] ?? '') : __('messages.trust.stages');
     @endphp

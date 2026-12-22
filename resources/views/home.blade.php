@@ -53,7 +53,8 @@
                 'name' => config('seo.organization.name'),
                 'alternateName' => config('seo.organization.alternate_name'),
                 'url' => route('home'),
-                'logo' => asset('200-600 out icon gr -- EH.png'),
+                'logo' => asset('inskola-logo-icon.png'),
+                'sameAs' => array_values(config('seo.organization.same_as', [])),
                 'image' => $seoImage,
                 'description' => $seoDescription,
                 'telephone' => config('seo.phone'),
@@ -545,6 +546,37 @@
             font-weight: 700;
             color: var(--brand-dark);
             white-space: nowrap;
+        }
+
+        .stage-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .stage-links-label {
+            font-size: 0.95rem;
+            font-weight: 750;
+            color: var(--muted);
+        }
+
+        .stage-links a {
+            display: inline-block;
+            padding: 0.4rem 0.95rem;
+            border: 1px solid rgba(24, 181, 150, 0.35);
+            border-radius: 999px;
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .stage-links a:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand);
         }
 
         .pricing {
@@ -1101,6 +1133,20 @@
                     </a>
                 @endforeach
             </div>
+            @php
+                $stageLinks = [
+                    'elementary' => $isRTL ? 'حصص المرحلة الابتدائية' : 'Elementary stage lessons',
+                    'intermediate' => $isRTL ? 'حصص المرحلة المتوسطة' : 'Intermediate stage lessons',
+                    'secondary' => $isRTL ? 'حصص المرحلة الثانوية' : 'Secondary stage lessons',
+                    'math-elementary' => $isRTL ? 'مدرس رياضيات ابتدائي' : 'Elementary math tutor',
+                ];
+            @endphp
+            <nav class="stage-links" aria-label="{{ $isRTL ? 'حصص حسب المرحلة' : 'Lessons by stage' }}">
+                <span class="stage-links-label">{{ $isRTL ? 'حصص حسب المرحلة' : 'Lessons by stage' }}</span>
+                @foreach($stageLinks as $stageSlug => $stageLabel)
+                    <a href="{{ route('seo.show', $stageSlug) }}">{{ $stageLabel }}</a>
+                @endforeach
+            </nav>
         </div>
     </section>
 

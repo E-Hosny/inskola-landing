@@ -13,8 +13,8 @@ return [
     ],
 
     'default_description' => [
-        'ar' => 'إنسكولا حصص خصوصية أونلاين للمرحلة الابتدائية والمتوسطة في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ {price} ريال مع تمارين ومتابعة. احجز الآن.',
-        'en' => 'Inskola offers online private lessons for elementary and intermediate students in Saudi Arabia. Qualified teachers aligned with the Ministry curriculum. Live lesson for {price} SAR. Book today.',
+        'ar' => 'إنسكولا حصص خصوصية أونلاين للمراحل الابتدائية والمتوسطة والثانوية في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ {price} ريال مع تمارين ومتابعة. احجز الآن.',
+        'en' => 'Inskola offers online private lessons for elementary, intermediate and secondary students in Saudi Arabia. Qualified teachers aligned with the Ministry curriculum. Live lesson for {price} SAR. Book today.',
     ],
 
     'default_keywords' => [
@@ -34,7 +34,12 @@ return [
         'email' => null,
         'address_country' => 'SA',
         'address_locality' => 'Saudi Arabia',
-        'same_as' => [],
+        // Verified 2026-12-22: each profile exists and belongs to Inskola (TikTok oEmbed "inSkola academy", X oEmbed "Posts by inskola_academy", Instagram @inskolaacademy).
+        'same_as' => [
+            'https://www.instagram.com/inskolaacademy',
+            'https://www.tiktok.com/@inskola.academy',
+            'https://x.com/inskola_academy',
+        ],
     ],
 
     'twitter_handle' => null,

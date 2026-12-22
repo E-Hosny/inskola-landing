@@ -291,7 +291,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('200-600 out icon gr -- EH.png') }}" alt="Inskola Logo">
+                <img src="{{ asset('inskola-logo-icon.png') }}" alt="Inskola Logo">
             </a>
             <div class="nav-actions">
                 <a href="{{ route('blog.index') }}" style="text-decoration:none;color:var(--primary-dark);font-weight:700;font-size:0.82rem;">{{ __('messages.nav.blog') }}</a>

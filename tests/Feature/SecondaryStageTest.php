@@ -30,7 +30,7 @@ class SecondaryStageTest extends TestCase
 
         // Old "elementary and intermediate only" wording is gone from the home page body.
         $this->assertStringNotContainsString('ابتدائي ومتوسط<', $html);
-        // (The unchanged meta description still says "للمرحلة الابتدائية والمتوسطة".)
+        // (The default meta description now also names the secondary stage; see SeoUpdatesDec22Test.)
     }
 
     public function test_general_tutoring_pages_mention_secondary_stage(): void
@@ -111,26 +111,26 @@ class SecondaryStageTest extends TestCase
         $this->assertSame('الصف الثاني الثانوي', config('contact.grades.secondary-2.ar'));
     }
 
-    public function test_titles_and_meta_descriptions_are_unchanged(): void
+    public function test_titles_are_unchanged_and_meta_descriptions_include_secondary(): void
     {
         config(['inskola.session_price' => 35]);
 
         $expected = [
             '/' => [
                 'إنسكولا | حصص خصوصية أونلاين لأولياء الأمور وفق منهج وزارة التعليم السعودية',
-                'إنسكولا حصص خصوصية أونلاين للمرحلة الابتدائية والمتوسطة في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ 35 ريال مع تمارين ومتابعة. احجز الآن.',
+                'إنسكولا حصص خصوصية أونلاين للمراحل الابتدائية والمتوسطة والثانوية في السعودية. معلمون ومعلمات وفق منهج وزارة التعليم، حصة مباشرة بـ 35 ريال مع تمارين ومتابعة. احجز الآن.',
             ],
             '/tutoring/math' => [
                 'مدرس رياضيات أونلاين للمنهج السعودي | إنسكولا',
-                'احجز مدرس رياضيات أونلاين للمرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ 35 ريال مع شرح وتمارين ومتابعة.',
+                'احجز مدرس رياضيات أونلاين للمراحل الابتدائية والمتوسطة والثانوية وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ 35 ريال مع شرح وتمارين ومتابعة.',
             ],
             '/tutoring/science' => [
                 'مدرس علوم أونلاين للمنهج السعودي | إنسكولا',
-                'مدرس علوم أونلاين لطلاب الابتدائي والمتوسط في السعودية. حصص مباشرة وفق منهج وزارة التعليم بسعر 35 ريال للحصة.',
+                'مدرس علوم أونلاين لطلاب الابتدائي والمتوسط والثانوي في السعودية. حصص مباشرة وفق منهج وزارة التعليم بسعر 35 ريال للحصة.',
             ],
             '/tutoring/quran' => [
                 'معلم قرآن أونلاين للأطفال | إنسكولا',
-                'حصص قرآن كريم أونلاين لطلاب الابتدائي والمتوسط مع معلمين ومعلمات مؤهلين. حصة مباشرة بـ 35 ريال عبر إنسكولا.',
+                'حصص قرآن كريم أونلاين لطلاب الابتدائي والمتوسط والثانوي مع معلمين ومعلمات مؤهلين. حصة مباشرة بـ 35 ريال عبر إنسكولا.',
             ],
         ];
 

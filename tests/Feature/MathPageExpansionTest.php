@@ -87,13 +87,14 @@ class MathPageExpansionTest extends TestCase
         );
     }
 
-    public function test_math_page_title_and_meta_description_are_unchanged(): void
+    public function test_math_page_title_is_unchanged_and_meta_description_includes_secondary(): void
     {
         $html = $this->get('/tutoring/math')->assertOk()->getContent();
 
         $this->assertStringContainsString('<title>مدرس رياضيات أونلاين للمنهج السعودي | إنسكولا</title>', $html);
+        // Meta description updated by the Dec 22 SEO update to include the secondary stage; title unchanged.
         $this->assertStringContainsString(
-            '<meta name="description" content="احجز مدرس رياضيات أونلاين للمرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ 35 ريال مع شرح وتمارين ومتابعة.">',
+            '<meta name="description" content="احجز مدرس رياضيات أونلاين للمراحل الابتدائية والمتوسطة والثانوية وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ 35 ريال مع شرح وتمارين ومتابعة.">',
             $html
         );
     }
@@ -114,9 +115,12 @@ class MathPageExpansionTest extends TestCase
             }
             $html = $this->get('/tutoring/' . $slug)->assertOk()->getContent();
             $this->assertStringNotContainsString('class="content-section stage-breakdown"', $html, $slug);
-            $this->assertStringNotContainsString('class="content-section seo-faq"', $html, $slug);
             $this->assertStringNotContainsString('class="read-also"', $html, $slug);
-            $this->assertStringNotContainsString('"FAQPage"', $html, $slug);
+            if ($slug !== 'secondary') {
+                // /tutoring/secondary (Dec 22 SEO update) has its own FAQ with FAQPage schema.
+                $this->assertStringNotContainsString('class="content-section seo-faq"', $html, $slug);
+                $this->assertStringNotContainsString('"FAQPage"', $html, $slug);
+            }
         }
     }
 }

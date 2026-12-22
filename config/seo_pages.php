@@ -2,7 +2,7 @@
 
 /**
  * Public SEO landing pages for subjects and stages actually offered.
- * Elementary, intermediate and secondary. No separate secondary pages.
+ * Elementary, intermediate and secondary, including the secondary stage page /tutoring/secondary.
  */
 return [
 
@@ -14,7 +14,7 @@ return [
         'ar' => [
             'nav_label' => 'الرياضيات',
             'title' => 'مدرس رياضيات أونلاين للمنهج السعودي | إنسكولا',
-            'meta_description' => 'احجز مدرس رياضيات أونلاين للمرحلة الابتدائية والمتوسطة وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ {price} ريال مع شرح وتمارين ومتابعة.',
+            'meta_description' => 'احجز مدرس رياضيات أونلاين للمراحل الابتدائية والمتوسطة والثانوية وفق منهج وزارة التعليم السعودية. حصة مباشرة بـ {price} ريال مع شرح وتمارين ومتابعة.',
             'keywords' => 'مدرس رياضيات أونلاين, شرح رياضيات المنهج السعودي, معلم رياضيات خصوصي, حصص رياضيات أونلاين السعودية',
             'h1' => 'مدرس رياضيات أونلاين وفق المنهج السعودي',
             'intro' => 'تساعد إنسكولا طلاب الابتدائي والمتوسط والثانوي على فهم الرياضيات عبر حصص مباشرة أونلاين مع معلمين ومعلمات ملمّين بمنهج وزارة التعليم.',
@@ -96,7 +96,7 @@ return [
         'en' => [
             'nav_label' => 'Mathematics',
             'title' => 'Online Math Tutor for the Saudi Curriculum | Inskola',
-            'meta_description' => 'Book an online math tutor for elementary and intermediate students aligned with the Saudi Ministry curriculum. Live lesson for {price} SAR with practice and follow-up.',
+            'meta_description' => 'Book an online math tutor for elementary, intermediate and secondary students aligned with the Saudi Ministry curriculum. Live lesson for {price} SAR with practice and follow-up.',
             'keywords' => 'online math tutor Saudi Arabia, Saudi curriculum math, private math teacher online',
             'h1' => 'Online Math Tutor Aligned with the Saudi Curriculum',
             'intro' => 'Inskola helps elementary, intermediate and secondary students understand math through live online lessons with teachers familiar with the Ministry curriculum.',
@@ -133,7 +133,7 @@ return [
         'ar' => [
             'nav_label' => 'العلوم',
             'title' => 'مدرس علوم أونلاين للمنهج السعودي | إنسكولا',
-            'meta_description' => 'مدرس علوم أونلاين لطلاب الابتدائي والمتوسط في السعودية. حصص مباشرة وفق منهج وزارة التعليم بسعر {price} ريال للحصة.',
+            'meta_description' => 'مدرس علوم أونلاين لطلاب الابتدائي والمتوسط والثانوي في السعودية. حصص مباشرة وفق منهج وزارة التعليم بسعر {price} ريال للحصة.',
             'keywords' => 'مدرس علوم أونلاين, شرح علوم المنهج السعودي, معلم علوم خصوصي, حصص علوم أونلاين',
             'h1' => 'مدرس علوم أونلاين وفق المنهج السعودي',
             'intro' => 'نشرح مفاهيم العلوم بأسلوب مبسّط يناسب عمر الطالب، مع ربط الدرس بتمارين المنهج المدرسي في المرحلة الابتدائية والمتوسطة والثانوية.',
@@ -159,7 +159,7 @@ return [
         'en' => [
             'nav_label' => 'Science',
             'title' => 'Online Science Tutor for the Saudi Curriculum | Inskola',
-            'meta_description' => 'Online science tutoring for elementary and intermediate students in Saudi Arabia. Live lessons aligned with the Ministry curriculum for {price} SAR.',
+            'meta_description' => 'Online science tutoring for elementary, intermediate and secondary students in Saudi Arabia. Live lessons aligned with the Ministry curriculum for {price} SAR.',
             'keywords' => 'online science tutor Saudi, Saudi curriculum science, private science teacher',
             'h1' => 'Online Science Tutor Aligned with the Saudi Curriculum',
             'intro' => 'We explain science concepts clearly for elementary, intermediate and secondary students, with practice tied to school lessons.',
@@ -192,7 +192,7 @@ return [
         'ar' => [
             'nav_label' => 'اللغة الإنجليزية',
             'title' => 'مدرس إنجليزي أونلاين للمنهج السعودي | إنسكولا',
-            'meta_description' => 'مدرس لغة إنجليزية أونلاين لطلاب الابتدائي والمتوسط وفق المنهج السعودي. حصة مباشرة بـ {price} ريال مع تركيز على القراءة والكتابة والفهم.',
+            'meta_description' => 'مدرس لغة إنجليزية أونلاين لطلاب الابتدائي والمتوسط والثانوي وفق المنهج السعودي. حصة مباشرة بـ {price} ريال مع تركيز على القراءة والكتابة والفهم.',
             'keywords' => 'مدرس إنجليزي أونلاين, شرح اللغة الإنجليزية للمنهج السعودي, معلم إنجليزي خصوصي السعودية',
             'h1' => 'مدرس إنجليزي أونلاين وفق المنهج السعودي',
             'intro' => 'نساعد الطالب على تطوير مهارات اللغة الإنجليزية بما يتوافق مع منهجه المدرسي، عبر حصص مباشرة منظمة ومناسبة لعمره.',
@@ -218,7 +218,7 @@ return [
         'en' => [
             'nav_label' => 'English',
             'title' => 'Online English Tutor for the Saudi Curriculum | Inskola',
-            'meta_description' => 'Online English tutoring for elementary and intermediate Saudi students. Live lessons for {price} SAR focused on reading, writing, and understanding.',
+            'meta_description' => 'Online English tutoring for elementary, intermediate and secondary Saudi students. Live lessons for {price} SAR focused on reading, writing, and understanding.',
             'keywords' => 'online English tutor Saudi Arabia, Saudi curriculum English, private English teacher',
             'h1' => 'Online English Tutor Aligned with the Saudi Curriculum',
             'intro' => 'We help students improve English skills in line with their school curriculum through structured live lessons.',
@@ -251,7 +251,7 @@ return [
         'ar' => [
             'nav_label' => 'لغتي',
             'title' => 'مدرس لغتي أونلاين للمنهج السعودي | إنسكولا',
-            'meta_description' => 'شرح لغتي أونلاين لطلاب الابتدائي والمتوسط وفق منهج وزارة التعليم. حصص مباشرة مع معلم أو معلمة بسعر {price} ريال.',
+            'meta_description' => 'شرح لغتي أونلاين لطلاب الابتدائي والمتوسط والثانوي وفق منهج وزارة التعليم. حصص مباشرة مع معلم أو معلمة بسعر {price} ريال.',
             'keywords' => 'شرح لغتي, مدرس لغتي أونلاين, معلم عربي خصوصي, حصص لغتي المنهج السعودي',
             'h1' => 'مدرس لغتي أونلاين وفق المنهج السعودي',
             'intro' => 'نقدم حصصاً مباشرة لمادة لغتي تساعد الطالب على فهم النصوص، القواعد، والإملاء بطريقة مرتبطة بمنهجه المدرسي.',
@@ -277,7 +277,7 @@ return [
         'en' => [
             'nav_label' => 'Arabic (Lughati)',
             'title' => 'Online Arabic Tutor for the Saudi Curriculum | Inskola',
-            'meta_description' => 'Online Arabic (Lughati) lessons for elementary and intermediate students aligned with the Saudi curriculum. Live tutoring for {price} SAR.',
+            'meta_description' => 'Online Arabic (Lughati) lessons for elementary, intermediate and secondary students aligned with the Saudi curriculum. Live tutoring for {price} SAR.',
             'keywords' => 'online Arabic tutor Saudi, Lughati tutoring, Saudi curriculum Arabic',
             'h1' => 'Online Arabic Tutor Aligned with the Saudi Curriculum',
             'intro' => 'Live Arabic lessons that help students with reading comprehension, grammar, and writing tied to school work.',
@@ -310,7 +310,7 @@ return [
         'ar' => [
             'nav_label' => 'القرآن الكريم',
             'title' => 'معلم قرآن أونلاين للأطفال | إنسكولا',
-            'meta_description' => 'حصص قرآن كريم أونلاين لطلاب الابتدائي والمتوسط مع معلمين ومعلمات مؤهلين. حصة مباشرة بـ {price} ريال عبر إنسكولا.',
+            'meta_description' => 'حصص قرآن كريم أونلاين لطلاب الابتدائي والمتوسط والثانوي مع معلمين ومعلمات مؤهلين. حصة مباشرة بـ {price} ريال عبر إنسكولا.',
             'keywords' => 'معلم قرآن أونلاين, حصص قرآن للأطفال, تحفيظ قرآن أونلاين السعودية',
             'h1' => 'حصص قرآن كريم أونلاين للأطفال',
             'intro' => 'نوفر حصصاً مباشرة آمنة لتلاوة وتحفيظ القرآن الكريم بأسلوب يناسب الطلاب في المرحلة الابتدائية والمتوسطة والثانوية.',
@@ -336,7 +336,7 @@ return [
         'en' => [
             'nav_label' => 'Quran',
             'title' => 'Online Quran Tutor for Kids | Inskola',
-            'meta_description' => 'Online Quran lessons for elementary and intermediate students with qualified teachers. Live session for {price} SAR with Inskola.',
+            'meta_description' => 'Online Quran lessons for elementary, intermediate and secondary students with qualified teachers. Live session for {price} SAR with Inskola.',
             'keywords' => 'online Quran tutor Saudi, Quran lessons for kids, private Quran teacher online',
             'h1' => 'Online Quran Lessons for Children',
             'intro' => 'Safe live sessions for Quran recitation and memorization suited to elementary, intermediate and secondary students.',
@@ -365,7 +365,7 @@ return [
         'type' => 'stage',
         'subject' => null,
         'stages' => ['elementary'],
-        'related' => ['math-elementary', 'science-elementary', 'math', 'arabic', 'english'],
+        'related' => ['math-elementary', 'science-elementary', 'math', 'arabic', 'english', 'secondary'],
         'ar' => [
             'nav_label' => 'المرحلة الابتدائية',
             'title' => 'حصص خصوصية أونلاين للمرحلة الابتدائية | إنسكولا',
@@ -424,7 +424,7 @@ return [
         'type' => 'stage',
         'subject' => null,
         'stages' => ['intermediate'],
-        'related' => ['math-intermediate', 'math', 'science', 'english', 'arabic'],
+        'related' => ['math-intermediate', 'math', 'science', 'english', 'arabic', 'secondary'],
         'ar' => [
             'nav_label' => 'المرحلة المتوسطة',
             'title' => 'حصص خصوصية أونلاين للمرحلة المتوسطة | إنسكولا',
@@ -479,6 +479,131 @@ return [
         ],
     ],
 
+    'secondary' => [
+        'type' => 'stage',
+        'subject' => null,
+        'stages' => ['secondary'],
+        'related' => ['math', 'science', 'english', 'arabic', 'intermediate'],
+        'ar' => [
+            'nav_label' => 'المرحلة الثانوية',
+            'title' => 'مدرس ثانوي أونلاين | كل مواد الثانوي في المنهج السعودي | إنسكولا',
+            'meta_description' => 'حصص خصوصية أونلاين مباشرة لطلاب الثانوي وفق منهج وزارة التعليم السعودي: رياضيات، فيزياء، كيمياء، أحياء، إنجليزي وغيرها. الحصة {price} ريال. احجز الآن.',
+            'keywords' => 'مدرس ثانوي اونلاين, مدرس خصوصي ثانوي, دروس خصوصية ثانوي اونلاين, معلم ثانوي منهج سعودي',
+            'h1' => 'مدرس ثانوي أونلاين لكل مواد المنهج السعودي',
+            'intro' => 'إنسكولا تقدم حصصًا خصوصية مباشرة أونلاين لطلاب الأول والثاني والثالث الثانوي وفق منهج وزارة التعليم. تختار المادة والصف، ونرشّح لك المعلم المناسب، بنفس سعر باقي المراحل: {price} ريال للحصة.',
+            'body' => [
+                [
+                    'heading' => 'المواد المتاحة لطلاب الثانوي',
+                    'text' => 'نغطي كل مواد الثانوي في المنهج السعودي، مثل الرياضيات والفيزياء والكيمياء والأحياء واللغة الإنجليزية واللغة العربية. اكتب المادة التي تحتاجها عند الحجز، سواء كنت تدرس مقرر السنة الأولى المشتركة أو أحد المسارات.',
+                ],
+                [
+                    'heading' => 'كيف تتم الحصة؟',
+                    'text' => 'ترسل الصف والمادة عبر واتساب أو نموذج الحجز، فنرشّح لك المعلم المناسب ونتفق معك على الموعد. الحصة مباشرة أونلاين، وفيها شرح وأسئلة وتمارين على الدرس الذي تحتاجه.',
+                ],
+                [
+                    'heading' => 'مذاكرة أولًا بأول ومراجعة قبل الاختبارات',
+                    'text' => 'يمكن تخصيص الحصة لشرح درس جديد، أو معالجة ضعف في أساسيات سابقة، أو مراجعة وحدة قبل اختبار المدرسة أو نهاية الفصل.',
+                ],
+                [
+                    'heading' => 'لماذا إنسكولا؟',
+                    'text' => 'حصص مرتبطة بالمنهج السعودي، ومواعيد يُتفق عليها معك، وسعر واضح للحصة الواحدة، ومتابعة تساعد ولي الأمر على معرفة ما تم إنجازه.',
+                ],
+            ],
+            'bullets' => [
+                'حصص مباشرة فردية أونلاين',
+                'كل مواد الثانوي في المنهج السعودي',
+                'مراجعة قبل الاختبارات',
+                '{price} ريال للحصة الواحدة',
+            ],
+            'cta' => 'احجز حصة للثانوي',
+            'whatsapp_text' => 'السلام عليكم، أرغب بحجز حصة خصوصية للمرحلة الثانوية عبر إنسكولا (الحصة {price} ريال)',
+            'faq' => [
+                'heading' => 'أسئلة شائعة عن حصص الثانوي',
+                'items' => [
+                    [
+                        'question' => 'كم سعر حصة الثانوي؟',
+                        'answer' => 'سعر الحصة الواحدة {price} ريالًا سعوديًا، وهو نفس سعر المرحلتين الابتدائية والمتوسطة.',
+                    ],
+                    [
+                        'question' => 'هل تغطون كل مواد الثانوي؟',
+                        'answer' => 'نعم، كل مواد الثانوي في المنهج السعودي. اذكر المادة والصف عند الحجز لنرشّح المعلم المناسب.',
+                    ],
+                    [
+                        'question' => 'هل الحصص مباشرة أم مسجلة؟',
+                        'answer' => 'الحصص مباشرة أونلاين مع المعلم، ويمكنك السؤال أثناء الحصة.',
+                    ],
+                    [
+                        'question' => 'هل يمكن المراجعة قبل الاختبار؟',
+                        'answer' => 'نعم، يمكن تخصيص الحصة لمراجعة درس أو وحدة قبل اختبار المدرسة.',
+                    ],
+                    [
+                        'question' => 'كيف أحجز؟',
+                        'answer' => 'عبر واتساب، أو اترك رقم جوالك والصف في النموذج الموجود في الصفحة وسنعاود التواصل معك.',
+                    ],
+                ],
+            ],
+        ],
+        'en' => [
+            'nav_label' => 'Secondary Stage',
+            'title' => 'Online Secondary Tutor | All Secondary Subjects in the Saudi Curriculum | Inskola',
+            'meta_description' => 'Live online private lessons for secondary students aligned with the Saudi Ministry of Education curriculum: math, physics, chemistry, biology, English and more. Lesson price {price} SAR. Book now.',
+            'keywords' => 'online secondary tutor, private secondary tutor, online secondary tutoring, secondary teacher Saudi curriculum',
+            'h1' => 'Online Secondary Tutor for All Saudi Curriculum Subjects',
+            'intro' => 'Inskola offers live online private lessons for students in the first, second and third secondary grades, aligned with the Ministry of Education curriculum. Choose the subject and grade, and we recommend the right teacher, at the same price as the other stages: {price} SAR per lesson.',
+            'body' => [
+                [
+                    'heading' => 'Subjects available for secondary students',
+                    'text' => 'We cover all secondary subjects in the Saudi curriculum, such as math, physics, chemistry, biology, English and Arabic. Write the subject you need when booking, whether you study the first-year common curriculum or one of the tracks.',
+                ],
+                [
+                    'heading' => 'How does the lesson work?',
+                    'text' => 'Send the grade and subject via WhatsApp or the booking form, and we recommend the right teacher and agree on a time with you. The lesson is live online, with explanation, questions and practice on the topic you need.',
+                ],
+                [
+                    'heading' => 'Steady study and review before exams',
+                    'text' => 'The lesson can focus on explaining a new topic, fixing gaps in earlier basics, or reviewing a unit before a school exam or the end of term.',
+                ],
+                [
+                    'heading' => 'Why Inskola?',
+                    'text' => 'Lessons tied to the Saudi curriculum, times agreed with you, a clear price per lesson, and follow-up that helps parents know what was covered.',
+                ],
+            ],
+            'bullets' => [
+                'Live one-to-one online lessons',
+                'All secondary subjects in the Saudi curriculum',
+                'Review before exams',
+                '{price} SAR per lesson',
+            ],
+            'cta' => 'Book a secondary lesson',
+            'whatsapp_text' => 'Hello, I want to book a private lesson for the secondary stage with Inskola ({price} SAR per lesson)',
+            'faq' => [
+                'heading' => 'Frequently asked questions about secondary lessons',
+                'items' => [
+                    [
+                        'question' => 'How much does a secondary lesson cost?',
+                        'answer' => 'One lesson costs {price} Saudi riyals, the same price as the elementary and intermediate stages.',
+                    ],
+                    [
+                        'question' => 'Do you cover all secondary subjects?',
+                        'answer' => 'Yes, all secondary subjects in the Saudi curriculum. Mention the subject and grade when booking so we can recommend the right teacher.',
+                    ],
+                    [
+                        'question' => 'Are the lessons live or recorded?',
+                        'answer' => 'Lessons are live online with the teacher, and you can ask questions during the lesson.',
+                    ],
+                    [
+                        'question' => 'Can the lesson be used for review before an exam?',
+                        'answer' => 'Yes, the lesson can focus on reviewing a topic or unit before a school exam.',
+                    ],
+                    [
+                        'question' => 'How do I book?',
+                        'answer' => 'Via WhatsApp, or leave your mobile number and grade in the form on this page and we will contact you.',
+                    ],
+                ],
+            ],
+        ],
+    ],
+
     'math-elementary' => [
         'type' => 'combo',
         'subject' => 'math',
@@ -488,8 +613,8 @@ return [
         'related' => ['math', 'math-intermediate', 'elementary', 'science-elementary'],
         'ar' => [
             'nav_label' => 'رياضيات ابتدائي',
-            'title' => 'مدرس رياضيات للمرحلة الابتدائية أونلاين | إنسكولا',
-            'meta_description' => 'مدرس رياضيات أونلاين لطلاب الابتدائي في السعودية. شرح وفق منهج وزارة التعليم مع تمارين ومتابعة. الحصة بـ {price} ريال.',
+            'title' => 'مدرس رياضيات ابتدائي أونلاين للمنهج السعودي | إنسكولا',
+            'meta_description' => 'مدرس رياضيات ابتدائي أونلاين في حصة مباشرة: تأسيس وشرح وتمارين وفق المنهج السعودي، من الأول إلى السادس. الحصة {price} ريال. احجز الآن.',
             'keywords' => 'مدرس رياضيات للمرحلة الابتدائية, شرح رياضيات ابتدائي, معلم رياضيات خصوصي ابتدائي أونلاين',
             'h1' => 'مدرس رياضيات للمرحلة الابتدائية أونلاين',
             'intro' => 'حصص رياضيات مباشرة تساعد طلاب الابتدائي على فهم العمليات الأساسية وبناء ثقة قبل الواجبات والاختبارات.',

@@ -39,12 +39,12 @@ class SnapchatSourceAndTrialNoteTest extends TestCase
         $this->assertStringNotContainsString(self::TRIAL_NOTE, $home);
     }
 
-    public function test_math_elementary_title_meta_and_price_are_unchanged(): void
+    public function test_math_elementary_title_meta_and_price(): void
     {
         $html = $this->get('/tutoring/math-elementary')->assertOk()->getContent();
 
-        $this->assertStringContainsString('<title>مدرس رياضيات للمرحلة الابتدائية أونلاين | إنسكولا</title>', $html);
-        $this->assertStringContainsString('مدرس رياضيات أونلاين لطلاب الابتدائي في السعودية. شرح وفق منهج وزارة التعليم مع تمارين ومتابعة. الحصة بـ ' . config('inskola.session_price') . ' ريال.', $html);
+        $this->assertStringContainsString('<title>مدرس رياضيات ابتدائي أونلاين للمنهج السعودي | إنسكولا</title>', $html);
+        $this->assertStringContainsString('مدرس رياضيات ابتدائي أونلاين في حصة مباشرة: تأسيس وشرح وتمارين وفق المنهج السعودي، من الأول إلى السادس. الحصة ' . config('inskola.session_price') . ' ريال. احجز الآن.', $html);
         $this->assertSame(35, (int) config('inskola.session_price'));
         $this->assertStringContainsString('35', $html);
     }

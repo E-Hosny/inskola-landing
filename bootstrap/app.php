@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(prepend: [
             \App\Http\Middleware\RedirectWwwToApex::class,
+            \App\Http\Middleware\RedirectTrailingSlash::class,
         ]);
 
         // Public lead form: it carries no authenticated state, and a CSRF/session failure

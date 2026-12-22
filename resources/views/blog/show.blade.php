@@ -34,7 +34,7 @@
                     'name' => config('seo.organization.name'),
                     'logo' => [
                         '@type' => 'ImageObject',
-                        'url' => asset('200-600 out icon gr -- EH.png'),
+                        'url' => asset('inskola-logo-icon.png'),
                     ],
                 ],
                 'mainEntityOfPage' => $seoCanonical,
