@@ -292,6 +292,60 @@
             border-color: var(--danger);
         }
 
+        .visit-source {
+            min-width: 170px;
+            max-width: 260px;
+            font-size: 0.85rem;
+        }
+
+        .visit-source .vs-main {
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .visit-source .vs-sub {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            word-break: break-word;
+        }
+
+        .badge-ad {
+            background: rgba(66, 133, 244, 0.12);
+            color: #1a56b0;
+            margin-top: 0.25rem;
+            margin-inline-end: 0.25rem;
+        }
+
+        .visit-source details {
+            margin-top: 0.35rem;
+        }
+
+        .visit-source summary {
+            cursor: pointer;
+            color: var(--primary-dark);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .visit-source dl {
+            margin-top: 0.3rem;
+            font-size: 0.76rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.1rem 0.5rem;
+        }
+
+        .visit-source dt {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .visit-source dd {
+            word-break: break-all;
+            direction: ltr;
+            text-align: left;
+        }
+
         .empty-state {
             text-align: center;
             padding: 3rem 2rem;
@@ -314,7 +368,7 @@
             }
 
             table {
-                min-width: 1200px;
+                min-width: 1400px;
             }
         }
     </style>
@@ -374,6 +428,7 @@
                             <th>{{ $isRTL ? 'الصف' : 'Grade' }}</th>
                             <th>{{ $isRTL ? 'المادة' : 'Subject' }}</th>
                             <th>{{ $isRTL ? 'الرسالة' : 'Message' }}</th>
+                            <th>{{ $isRTL ? 'مصدر الزيارة' : 'Visit source' }}</th>
                             <th>{{ $isRTL ? 'صفحة المصدر (رابط الدخول الأول)' : 'Source (first landing URL)' }}</th>
                             <th>{{ $isRTL ? 'التاريخ' : 'Date' }}</th>
                             <th>{{ $isRTL ? 'الملاحظة والإجراءات' : 'Note & Actions' }}</th>
@@ -397,6 +452,48 @@
                                 <td>{{ $contact->grade ? (config('contact.grades.' . $contact->grade . '.' . $locale) ?? $contact->grade) : '—' }}</td>
                                 <td>{{ $contact->subject ? (config('contact.subjects.' . $contact->subject . '.' . $locale) ?? $contact->subject) : '—' }}</td>
                                 <td class="message-cell">{{ $contact->message ?: ($isRTL ? 'لا توجد رسالة' : 'No message') }}</td>
+                                <td class="visit-source">
+                                    @if(! $contact->hasVisitSource())
+                                        —
+                                    @else
+                                        @php
+                                            $vsUtm = array_filter([
+                                                'utm_source' => $contact->utm_source,
+                                                'utm_medium' => $contact->utm_medium,
+                                                'utm_campaign' => $contact->utm_campaign,
+                                            ], fn ($v) => filled($v));
+                                            $vsAds = $contact->adClickLabels();
+                                            $vsHost = $contact->referrerHost();
+                                        @endphp
+                                        @if($contact->utm_source)
+                                            <div class="vs-main" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }};">{{ $contact->utm_source }}</div>
+                                        @endif
+                                        @if(isset($vsUtm['utm_medium']) || isset($vsUtm['utm_campaign']))
+                                            <div class="vs-sub" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }};">{{ implode(' / ', array_filter([$contact->utm_medium, $contact->utm_campaign], fn ($v) => filled($v))) }}</div>
+                                        @elseif(! $contact->utm_source && $vsUtm !== [])
+                                            <div class="vs-main" dir="ltr">{{ implode(' / ', $vsUtm) }}</div>
+                                        @endif
+                                        @foreach($vsAds as $vsAd)
+                                            <span class="badge badge-ad">{{ $vsAd }}</span>
+                                        @endforeach
+                                        @if($vsHost)
+                                            <div class="{{ $vsUtm === [] && $vsAds === [] ? 'vs-main' : 'vs-sub' }}" title="{{ $contact->referrer }}">
+                                                {{ $isRTL ? 'من:' : 'From:' }} <span dir="ltr">{{ $vsHost }}</span>
+                                            </div>
+                                        @elseif($vsUtm === [] && $vsAds === [])
+                                            <div class="vs-main">{{ $isRTL ? 'مباشر (direct)' : 'Direct' }}</div>
+                                        @endif
+                                        <details>
+                                            <summary>{{ $isRTL ? 'التفاصيل' : 'Details' }}</summary>
+                                            <dl>
+                                                @foreach(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'ttclid', 'referrer'] as $vsKey)
+                                                    <dt dir="ltr">{{ $vsKey }}</dt>
+                                                    <dd>{{ filled($contact->{$vsKey}) ? $contact->{$vsKey} : '—' }}</dd>
+                                                @endforeach
+                                            </dl>
+                                        </details>
+                                    @endif
+                                </td>
                                 <td class="message-cell" dir="ltr" style="text-align: {{ $isRTL ? 'right' : 'left' }}; word-break: break-all; min-width: 220px;">
                                     @if($contact->form_page)
                                         <div><strong>{{ $isRTL ? 'النموذج في:' : 'Form on:' }}</strong> {{ $contact->form_page }}</div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Contact;
 use App\Services\NewContactNotifier;
+use App\Services\VisitSource;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -107,6 +108,14 @@ class HomeController extends Controller
 
         $data = Arr::only($validated, ['name', 'phone', 'grade', 'subject', 'message', 'form_page']);
         $data['source_page'] = $this->cleanSourcePage($validated['source_page'] ?? null, $request);
+
+        // First-touch visit source (utm_*, click ids, external referrer / direct).
+        // Never let attribution bookkeeping lose a lead.
+        try {
+            $data = array_merge($data, app(VisitSource::class)->forContact($request));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         $contact = Contact::create($data);
 
