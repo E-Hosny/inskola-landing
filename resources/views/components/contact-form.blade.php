@@ -26,6 +26,7 @@
     'formId' => 'contact-form',
     'variant' => 'full',
     'location' => null,
+    'showSubjectSelect' => false,
 ])
 
 @php
@@ -166,7 +167,7 @@
                 @enderror
             </div>
 
-            @if($cfCompact)
+            @if($cfCompact && !$showSubjectSelect)
                 @if($cfSubjectValue)
                     <input type="hidden" name="subject" value="{{ $cfSubjectValue }}">
                 @endif

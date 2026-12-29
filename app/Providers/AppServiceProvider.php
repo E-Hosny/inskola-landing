@@ -52,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Replace {price} in config('seo') and config('seo_pages') with the
+     * Replace {price} in config('seo'), config('seo_pages') and config('platform_page') with the
      * single session price, so meta, bullets and WhatsApp text stay in sync.
      */
     private function expandSessionPricePlaceholders(): void
@@ -74,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         config([
             'seo' => $expand(config('seo')),
             'seo_pages' => $expand(config('seo_pages')),
+            'platform_page' => $expand(config('platform_page')),
         ]);
     }
 }

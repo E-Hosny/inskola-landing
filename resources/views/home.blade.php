@@ -1230,6 +1230,7 @@
                 <div>
                     <h3>{{ __('messages.footer.about_us') }}</h3>
                     <a href="#about">{{ __('messages.nav.about') }}</a>
+                    <a href="{{ route('platform') }}">{{ $isRTL ? 'عن منصة إنسكولا' : 'About the Inskola platform' }}</a>
                     <a href="#subjects">{{ __('messages.nav.subjects') }}</a>
                     <a href="#pricing">{{ __('messages.nav.pricing') }}</a>
                     <a href="{{ route('blog.index') }}">{{ __('messages.nav.blog') }}</a>

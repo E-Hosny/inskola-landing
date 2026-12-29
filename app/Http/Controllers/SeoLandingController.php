@@ -44,6 +44,22 @@ class SeoLandingController extends Controller
         ]);
     }
 
+    public function platform(): View
+    {
+        $this->setLocale();
+
+        $locale = app()->getLocale();
+        $page = config('platform_page');
+
+        return view('seo.show', [
+            'slug' => 'platform',
+            'page' => $page,
+            'content' => $page[$locale] ?? $page['ar'],
+            'related' => [],
+            'locale' => $locale,
+        ]);
+    }
+
     private function setLocale(): void
     {
         $locale = Session::get('locale', 'ar');

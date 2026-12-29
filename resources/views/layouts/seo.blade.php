@@ -263,6 +263,7 @@
 
     <footer>
         <a href="{{ route('home') }}">{{ __('messages.nav.home') }}</a>·
+        <a href="{{ route('platform') }}">{{ $isRTL ? 'عن منصة إنسكولا' : 'About the Inskola platform' }}</a>·
         <a href="{{ route('blog.index') }}">{{ __('messages.nav.blog') }}</a>·
         <a href="{{ route('terms') }}">{{ __('messages.footer.terms') }}</a>·
         <a href="{{ route('privacy') }}">{{ __('messages.footer.privacy') }}</a>

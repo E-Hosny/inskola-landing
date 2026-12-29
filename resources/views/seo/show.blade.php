@@ -5,7 +5,7 @@
         $seoTitle = $content['title'];
         $seoDescription = $content['meta_description'];
         $seoKeywords = $content['keywords'];
-        $seoCanonical = route('seo.show', $slug);
+        $seoCanonical = isset($page['canonical_route']) ? route($page['canonical_route']) : route('seo.show', $slug);
         $seoType = 'website';
         $seoImage = asset(config('seo.og_image'));
         $price = __('messages.pricing.amount');
@@ -144,14 +144,31 @@
             variant="compact"
             :selected-subject="$page['subject'] ?? null"
             :stage="$stage"
-            :source="'/tutoring/' . $slug"
+            :source="$page['form_page'] ?? ('/tutoring/' . $slug)"
+            :show-subject-select="!empty($page['show_subject_select'])"
             :location="'seo_form_' . $slug" />
     </section>
 
     @foreach($content['body'] as $block)
         <section class="content-section">
             <h2>{{ $block['heading'] }}</h2>
-            <p>{{ $block['text'] }}</p>
+            @if($block['text'] !== '')
+                <p>{{ $block['text'] }}</p>
+            @endif
+            @if(!empty($block['steps']))
+                <ol style="padding-inline-start:1.5rem;">
+                    @foreach($block['steps'] as $step)
+                        <li>{{ $step }}</li>
+                    @endforeach
+                </ol>
+            @endif
+            @if(!empty($block['links']))
+                <div class="related-grid" style="margin-top:0.9rem;">
+                    @foreach($block['links'] as $link)
+                        <a href="{{ route('seo.show', $link['slug']) }}">{{ $link['label'] }}</a>
+                    @endforeach
+                </div>
+            @endif
         </section>
     @endforeach
 
@@ -200,7 +217,7 @@
                 Lesson price: <strong>{{ __('messages.pricing.amount') }} {{ __('messages.pricing.currency') }}</strong>
             @endif
         </p>
-        <p style="opacity:0.95;margin-top:0.35rem;">{{ __('messages.pricing.note') }}</p>
+        <p style="opacity:0.95;margin-top:0.35rem;">{{ $content['pricing_note'] ?? __('messages.pricing.note') }}</p>
     </div>
 
     @if(!empty($related))

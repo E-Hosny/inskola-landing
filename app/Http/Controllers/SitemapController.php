@@ -43,6 +43,12 @@ class SitemapController extends Controller
             ],
         ];
 
+        $urls[] = [
+            'loc' => route('platform'),
+            'changefreq' => 'weekly',
+            'priority' => '0.85',
+        ];
+
         foreach (array_keys(config('seo_pages', [])) as $slug) {
             $urls[] = [
                 'loc' => route('seo.show', $slug),

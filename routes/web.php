@@ -20,6 +20,7 @@ Route::get('/language/{locale}', [HomeController::class, 'switchLanguage'])->nam
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
+Route::get('/platform', [SeoLandingController::class, 'platform'])->name('platform');
 Route::get('/tutoring/{slug}', [SeoLandingController::class, 'show'])->name('seo.show');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
