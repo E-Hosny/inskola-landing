@@ -346,6 +346,58 @@
             text-align: left;
         }
 
+        .pagination-wrap {
+            padding: 1rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem 1rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+        }
+
+        .pagination-summary {
+            color: var(--text-light);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .pagination-wrap nav {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-wrap nav a,
+        .pagination-wrap nav span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 0.75rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid rgba(24, 181, 150, 0.18);
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .pagination-wrap nav .active span,
+        .pagination-wrap nav a:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .pagination-wrap nav span[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: default;
+        }
+
         .empty-state {
             text-align: center;
             padding: 3rem 2rem;
@@ -403,21 +455,21 @@
 
         <div class="stats-row">
             <div class="stat-card">
-                <strong>{{ $contacts->count() }}</strong>
+                <strong>{{ $stats['total'] }}</strong>
                 <span>{{ $isRTL ? 'إجمالي الرسائل' : 'Total Messages' }}</span>
             </div>
             <div class="stat-card">
-                <strong>{{ $contacts->where('is_marked', false)->count() }}</strong>
+                <strong>{{ $stats['unmarked'] }}</strong>
                 <span>{{ $isRTL ? 'غير معلّمة' : 'Unmarked' }}</span>
             </div>
             <div class="stat-card">
-                <strong>{{ $contacts->where('is_marked', true)->count() }}</strong>
+                <strong>{{ $stats['marked'] }}</strong>
                 <span>{{ $isRTL ? 'معلّمة' : 'Marked' }}</span>
             </div>
         </div>
 
         <div class="contacts-table">
-            @if($contacts->count() > 0)
+            @if($contacts->total() > 0)
                 <table>
                     <thead>
                         <tr>
@@ -437,7 +489,8 @@
                     <tbody>
                         @foreach($contacts as $index => $contact)
                             <tr class="{{ $contact->is_marked ? 'row-marked' : '' }}">
-                                <td>{{ $contacts->count() - $index }}</td>
+                                {{-- Numbering continues across pages: newest = total. --}}
+                                <td>{{ $contacts->total() - ($contacts->firstItem() - 1) - $index }}</td>
                                 <td>
                                     @if($contact->is_marked)
                                         <span class="badge badge-marked">{{ $isRTL ? 'معلّمة' : 'Marked' }}</span>
@@ -524,6 +577,16 @@
                         @endforeach
                     </tbody>
                 </table>
+                <div class="pagination-wrap">
+                    <p class="pagination-summary">
+                        @if($isRTL)
+                            عرض {{ $contacts->firstItem() ?? 0 }} إلى {{ $contacts->lastItem() ?? 0 }} من أصل {{ $contacts->total() }}
+                        @else
+                            Showing {{ $contacts->firstItem() ?? 0 }} to {{ $contacts->lastItem() ?? 0 }} of {{ $contacts->total() }}
+                        @endif
+                    </p>
+                    {{ $contacts->onEachSide(1)->links('pagination.simple') }}
+                </div>
             @else
                 <div class="empty-state">
                     <div class="empty-state-icon">📭</div>

@@ -77,9 +77,20 @@ class AdminController extends Controller
         
         App::setLocale($locale);
         
-        $contacts = Contact::orderBy('created_at', 'desc')->get();
+        // 20 per page, same page size as the admin articles list.
+        $contacts = Contact::orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->paginate(20)
+            ->withQueryString();
+
+        // Summary counters cover the whole table, not only the current page.
+        $stats = [
+            'total' => Contact::count(),
+            'unmarked' => Contact::where('is_marked', false)->count(),
+            'marked' => Contact::where('is_marked', true)->count(),
+        ];
         
-        return view('admin.contacts', compact('contacts', 'locale'));
+        return view('admin.contacts', compact('contacts', 'stats', 'locale'));
     }
 
     public function update(Request $request, Contact $contact)
